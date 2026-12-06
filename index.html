@@ -1,173 +1,255 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FirstFix label demo</title>
+<meta name="robots" content="noindex">
+<title>FirstFix eAC demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm workshop tool, a technician reads it on a phone with greasy hands.
-   IDEA: the printed box label come alive: what you scanned, then what to do next.
-   PICTURE: the label card itself, with a big status stamp, then the step track.
-   COLOUR and TYPE: FirstFix deck colours, navy field, teal go, amber caution; Source Sans 3.
-   LAYOUT: one column, label card on top, steps, then kit or deposit, demo note last. */
-:root{color-scheme:light dark;--bg:light-dark(#f3f6f7,#0b1d29);--card:light-dark(#fff,#12293a);--ink:light-dark(#13222e,#e6eef2);--mut:light-dark(#5b6773,#9fb1bd);--line:light-dark(#dde4e8,#21405a);--navy:#0e2a3b;--teal:#00a19a;--amb:#e7a325;--red:#d1495b;--tl:light-dark(#e6f6f5,#0f3a3f);--al:light-dark(#fff1d0,#3b3016)}
+/* VOICE: a calm, exact workshop tool read on a phone at the car; every value has a reason.
+   IDEA: the job file behind one box label: scan, check, fit, prove, return.
+   PICTURE: the printed label card with its status stamp, then a five-stage job track.
+   COLOUR and TYPE: FirstFix deck colours, navy, teal go, amber condition; Source Sans 3, mono for codes.
+   LAYOUT: one column up to 760px; app bar, jury note, label card, stage track, tabbed job file. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f5f7,#0a1b26);--card:light-dark(#fff,#112838);--ink:light-dark(#13222e,#e6eef2);--mut:light-dark(#5b6773,#9fb1bd);--line:light-dark(#dde4e8,#24435b);--navy:#0e2a3b;--teal:#00a19a;--tealk:light-dark(#00807a,#3fd0c7);--amb:#e7a325;--ambk:light-dark(#9a6a0c,#f2c25a);--tl:light-dark(#e6f6f5,#0f3a3f);--al:light-dark(#fff3d6,#3a3017);--sh:0 10px 30px rgba(14,42,59,.16)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-.top{background:var(--navy);color:#fff;padding:14px max(5vw,16px) 70px}
-.top .row{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
-.brand{font-weight:800;font-size:20px;letter-spacing:.2px}.brand b{color:#5fd3cb}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+.top{background:var(--navy);color:#fff;padding:12px max(5vw,16px) 76px}
+.bar{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:21px;display:flex;align-items:center;gap:8px}.brand b{color:#5fd3cb}
+.brand svg{width:26px;height:26px}
 .demo{font-size:13px;font-weight:700;background:var(--amb);color:#13222e;border-radius:999px;padding:3px 10px}
-main{max-width:720px;margin:-56px auto 0;padding:0 max(4vw,14px) 40px}
-.label{background:var(--card);border-radius:16px;box-shadow:0 8px 28px rgba(14,42,59,.18);padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
-.label h1{font-size:clamp(26px,6vw,36px);line-height:1.05;margin:2px 0 6px;text-wrap:balance}
-.k{font-size:14px;color:var(--mut);font-weight:600}
-.stamp{border:3px solid var(--teal);color:var(--teal);border-radius:12px;padding:8px 12px;text-align:center;font-weight:800;font-size:20px;line-height:1.1;transform:rotate(-4deg);white-space:nowrap}
+.judge{max-width:760px;margin:12px auto 0;font-size:14.5px;color:#cfe0e6;line-height:1.45}
+.judge b{color:#fff}
+main{max-width:760px;margin:-58px auto 0;padding:0 max(4vw,14px) 44px}
+.label{background:var(--card);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:10px;background:light-dark(#f5f8f9,#0e2231);border-bottom:1px dashed var(--line);padding:10px 18px;font-size:13px;color:var(--mut);font-weight:700}
+.lbody{padding:16px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.lbody h1{font-size:clamp(28px,6.4vw,38px);line-height:1.05;margin:0 0 6px;letter-spacing:-.2px}
+.sub{color:var(--mut);font-size:15px}
+.stamp{border:3px solid var(--teal);color:var(--tealk);border-radius:12px;padding:8px 12px;text-align:center;font-weight:800;font-size:19px;line-height:1.1;transform:rotate(-4deg);white-space:nowrap}
 .stamp small{display:block;font-size:12px;font-weight:700}
-.stamp.a{border-color:var(--amb);color:var(--amb)}
-.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
-.facts div span{display:block;font-size:13px;color:var(--mut)}
+.stamp.a{border-color:var(--amb);color:var(--ambk)}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px 16px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.facts span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
 .facts b{white-space:nowrap}
-h2{font-size:20px;margin:26px 0 10px}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:18px 0 6px}
+.track a{display:block;color:var(--mut);font-size:13px;text-align:center;font-weight:600}
+.track i{display:block;height:7px;border-radius:4px;background:var(--line);margin-bottom:6px}
+.track .done i{background:var(--teal)}.track .done{color:var(--ink)}
+.track .now i{background:var(--amb)}.track .now{color:var(--ink);font-weight:800}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.tabs a{text-decoration:none;font-weight:700;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+h2{font-size:21px;line-height:1.2;margin:26px 0 4px}
+.lead{color:var(--mut);margin:0 0 12px;font-size:15.5px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.steps li{background:var(--card);border-radius:12px;padding:12px 14px 12px 54px;position:relative;border:1px solid var(--line)}
-.steps li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--teal)}
-.steps li.a::before{background:var(--amb);color:#13222e}
-.steps li.w::before{background:var(--mut)}
-.steps b{display:block}
-.steps p{margin:2px 0 0;color:var(--mut);font-size:15px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps li{background:var(--card);border-radius:12px;padding:12px 14px 12px 56px;position:relative;border:1px solid var(--line)}
+.steps li::before{content:attr(data-n);position:absolute;left:13px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--teal)}
+.steps b{display:block}.steps p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .box.t{background:var(--tl);border-color:transparent}.box.a{background:var(--al);border-color:transparent}
-.box ul{margin:6px 0 0;padding-left:18px}
+.box ul{margin:6px 0 0;padding-left:18px}.box p{margin:4px 0 0}
 table{width:100%;border-collapse:collapse;font-size:15px}
-td{padding:7px 0;border-bottom:1px solid var(--line)}td.n{text-align:right;white-space:nowrap;font-weight:700}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:6px 8px 6px 0;border-bottom:2px solid var(--line)}
+td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:700;padding-right:0}
 tr.tot td{border-bottom:0;font-weight:800}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.d{color:var(--mut);font-size:14.5px}
+.pill{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.ok{background:var(--tl);color:var(--tealk)}.cd{background:var(--al);color:var(--ambk)}.na{background:light-dark(#eef1f3,#1c3346);color:var(--mut)}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--al);border-radius:14px;padding:16px;margin-top:12px}
+.verdict .big{font-weight:800;font-size:22px;line-height:1.1;color:var(--ambk)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
-button.g{background:transparent;color:var(--teal)}
-button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
-.msg{margin-top:10px;font-size:15px;font-weight:600;color:var(--teal);min-height:1.5em}
-.note{margin-top:28px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
-.switch{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.switch a{font-size:14px;font-weight:700;color:var(--teal)}
-.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
-.track div{font-size:13px;text-align:center;color:var(--mut)}
-.track i{display:block;height:8px;border-radius:4px;background:var(--line);margin-bottom:6px}
-.track .on i{background:var(--teal)}.track .now i{background:var(--amb)}.track .on,.track .now{color:var(--ink);font-weight:700}
+button.g{background:transparent;color:var(--tealk)}
+.msg{margin-top:10px;font-size:15px;font-weight:600;color:var(--tealk);min-height:1.5em}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.photos div{aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 10px);display:grid;place-items:center;text-align:center;font-size:12.5px;color:var(--mut);font-weight:700;padding:4px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:700}
+.chain span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.chain em{font-style:normal;color:var(--mut)}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mut)}
+.foot b{color:var(--ink)}
 [hidden]{display:none!important}
-@media(max-width:520px){.label{grid-template-columns:1fr}.stamp{justify-self:start}}
-@media(prefers-reduced-motion:no-preference){.stamp{animation:pop .5s ease-out}@keyframes pop{from{transform:rotate(-4deg) scale(1.4);opacity:0}}}
+@media(max-width:560px){.tabs a{font-size:14px;padding:8px 12px}.lbody{grid-template-columns:1fr}.stamp{justify-self:start}.track a{font-size:11.5px}.verdict{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:pop .45s ease-out}@keyframes pop{from{transform:rotate(-4deg) scale(1.35);opacity:0}}}
 </style></head><body>
-<header class="top"><div class="row"><div class="brand">First<b>Fix</b> eAC</div><div class="demo">DEMO · prototype, not live</div></div></header>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#00a19a"/><path d="M7.5 13.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>First<b>Fix</b> eAC</span></div>
+    <div class="demo">DEMO · prototype, not live</div>
+  </div>
+  <p class="judge"><b>For the Reman Challenge jury:</b> this is what a garage would see after scanning the QR code on a FirstFix box or core label. One sample job, followed from the label to the core return. Prototype by Team 31.</p>
+</header>
 <main>
+  <div class="label" id="label"></div>
+  <div class="track" id="track" aria-label="Job stages"></div>
+  <nav class="tabs" id="tabs" aria-label="Job file"></nav>
 
-<!-- PART LABEL VIEW -->
-<section id="v-part">
-  <div class="label">
-    <div>
-      <div class="k">You scanned: reman electric A/C compressor, box label</div>
-      <h1>OE 88370-76020</h1>
-      <div class="k">Cross-ref. DENSO DCP51011 · Lexus CT 200h, listed for 2011–13</div>
+  <!-- PART -->
+  <section data-v="eac">
+    <h2>Before you open the box</h2>
+    <p class="lead">Four rules printed on the box insert. Each one prevents a known cause of eAC returns.</p>
+    <ol class="steps">
+      <li data-n="1"><b>Run Fit-Check before you order</b><p>VIN, fault code and your equipment decide GO, Conditional GO, REFER or NO-GO. A free return needs a Fit-Check ID.</p></li>
+      <li data-n="2"><b>POE oil only, never PAG</b><p>Electric compressors use insulating POE oil (ND-OIL 11 class). About 1% PAG can drop insulation from over 10 MΩ to under 1 MΩ.</p></li>
+      <li data-n="3"><b>High voltage: authorised hands only</b><p>Power down per the maker's procedure. No authorised technician in your team? The partner does it.</p></li>
+      <li data-n="4"><b>Record the fit, return the core</b><p>Scan the core label after the job: the fit record and the deposit credit depend on it.</p></li>
+    </ol>
+    <h2>What the €79 bundle adds</h2>
+    <div class="grid2">
+      <div class="box"><b>Check and Kit</b><ul><li>Fit-Check for this VIN, before ordering</li><li>POE oil, measured for this application</li><li>Seals and filter-drier</li><li>Fit record card and core return label</li></ul></div>
+      <div class="box t"><b>Guide and Prove</b><ul><li>Model procedure and a remote expert</li><li>Vetted partner with a POE-only machine, ≈ €240 on the driver's invoice</li><li>No-fault visit ≈ €110; unopened unit returns free</li><li>Fit record linked to the order</li></ul></div>
     </div>
-    <div class="stamp a">CONDITIONAL GO<small>partner needed</small></div>
-    <div class="facts">
-      <div><span>Sample vehicle</span><b>2012 Lexus CT 200h</b></div>
-      <div><span>Fit-Check ID</span><b>FF-26-0412-7731</b></div>
-      <div><span>Garage price, bundle</span><b>€742</b> excl. VAT</div>
-      <div><span>Core deposit</span><b>€180</b>, refunded</div>
+    <h2>Price for the driver</h2>
+    <p class="lead">Excluding VAT. Partner route, compared with the dealer.</p>
+    <div class="box">
+      <table>
+        <tr><th>FirstFix with partner</th><th style="text-align:right">€</th></tr>
+        <tr><td>Reman unit, driver price (garage buys at €663)</td><td class="n">850.00</td></tr>
+        <tr><td>FirstFix bundle</td><td class="n">79.00</td></tr>
+        <tr><td>Partner visit</td><td class="n">240.00</td></tr>
+        <tr><td>Your labour, 1.5 h × €85</td><td class="n">127.50</td></tr>
+        <tr><td>Refrigerant</td><td class="n">60.00</td></tr>
+        <tr class="tot"><td>Total for the driver</td><td class="n">1,356.50</td></tr>
+        <tr><td class="d">Dealer: new OE €1,690 + 3.5 h × €110 + €60</td><td class="n d">2,135.00</td></tr>
+      </table>
     </div>
-  </div>
+    <div class="btns"><button type="button" data-say="Demo: the live service would open Fit-Check for this VIN.">Start Fit-Check</button><button type="button" class="g" data-say="Demo: the live service would start a remote expert session.">Call an expert</button></div>
+    <div class="msg" role="status"></div>
+  </section>
 
-  <h2>Fit-Check result for this case</h2>
-  <ol class="steps">
-    <li data-n="1"><b>Reference matches the VIN</b><p>88370-76020 confirmed for this vehicle. Later model years use 88370-76010: always confirm per VIN.</p></li>
-    <li data-n="2"><b>Fault points to the compressor assembly</b><p>Inverter or communication code: the inverter is integrated, so the maker's fault tree for this application decides. GO only if it indicates the compressor assembly.</p></li>
-    <li data-n="3" class="a"><b>Oil and machine</b><p>POE oil only (ND-OIL 11 class), never mixed with PAG. Your A/C machine has no dedicated POE circuit, so a partner with the right machine does the refrigerant work.</p></li>
-    <li data-n="4" class="a"><b>High-voltage authorisation</b><p>No authorised HV technician logged for your team (NF C 18-550 in France). The partner makes the final diagnosis and fits.</p></li>
-    <li data-n="5" class="w"><b>Prove and return</b><p>Post-fit test, fit record for the driver, core back in the same box with the QR label.</p></li>
-  </ol>
-
-  <h2>What is in the bundle</h2>
-  <div class="grid2">
-    <div class="box"><b>Kit</b><ul><li>POE oil, measured dose</li><li>Seals and filter-drier for this application</li><li>Fit record card and core return label</li></ul></div>
-    <div class="box t"><b>Guide</b><ul><li>Remote expert session</li><li>Partner visit ≈ €240, invoiced to the driver</li><li>No-fault visit ≈ €110; unopened unit returns free</li></ul></div>
-  </div>
-
-  <h2>Price for the driver (excl. VAT)</h2>
-  <div class="box">
-    <table>
-      <tr><td>Reman unit (driver price)</td><td class="n">€850</td></tr>
-      <tr><td>FirstFix bundle</td><td class="n">€79</td></tr>
-      <tr><td>Partner visit</td><td class="n">€240</td></tr>
-      <tr><td>Your labour, 1.5 h × €85</td><td class="n">€127.50</td></tr>
-      <tr><td>Refrigerant</td><td class="n">€60</td></tr>
-      <tr class="tot"><td>Total, vs ≈ €2,135 at the dealer</td><td class="n">€1,356.50</td></tr>
-    </table>
-  </div>
-
-  <div class="btns">
-    <button id="book" type="button">Book a partner</button>
-    <button id="call" type="button" class="g">Call an expert</button>
-  </div>
-  <div class="msg" id="msg-part" role="status"></div>
-</section>
-
-<!-- CORE LABEL VIEW -->
-<section id="v-core" hidden>
-  <div class="label">
-    <div>
-      <div class="k">You scanned: core return label</div>
-      <h1>FF-26-0412-7731</h1>
-      <div class="k">Used eAC from 2012 Lexus CT 200h · OE 88370-76020</div>
+  <!-- CHECK -->
+  <section data-v="check" hidden>
+    <h2>Fit-Check: the decision before the order</h2>
+    <p class="lead">What the garage entered, and how each rule judged it. Inputs are sample values.</p>
+    <div class="box">
+      <table>
+        <tr><th>Input</th><th>Value</th></tr>
+        <tr><td>VIN</td><td><span class="mono">JTHKD5BH•••••••42</span> (masked)</td></tr>
+        <tr><td>Vehicle</td><td>Lexus CT 200h, 2012, full hybrid</td></tr>
+        <tr><td>Complaint</td><td>No cooling, compressor does not run</td></tr>
+        <tr><td>Fault code</td><td>Compressor motor or inverter fault, persists after clearing</td></tr>
+        <tr><td>Software level</td><td>Current, no update pending</td></tr>
+        <tr><td>Refrigerant charge</td><td>Correct by weight</td></tr>
+        <tr><td>Garage equipment</td><td>A/C machine with shared PAG circuit</td></tr>
+        <tr><td>HV-authorised staff</td><td>None logged</td></tr>
+      </table>
     </div>
-    <div class="stamp">PICKUP BOOKED<small>next wholesaler run</small></div>
-    <div class="facts">
-      <div><span>Fitted</span><b>12 Apr 2026</b></div>
-      <div><span>Fit record</span><b>complete</b></div>
-      <div><span>Deposit</span><b>€180</b> to be refunded</div>
-      <div><span>Return route</span><b>via wholesaler</b></div>
+    <h2>Rules, in order</h2>
+    <div class="box">
+      <table>
+        <tr><th>Rule</th><th>Result</th></tr>
+        <tr><td><b>1 · Reference</b><br><span class="d">VIN gives OE 88370-76020 (DENSO DCP51011). Later years list 88370-76010.</span></td><td><span class="pill ok">PASS</span></td></tr>
+        <tr><td><b>2 · Fault path</b><br><span class="d">The inverter is integrated, so the maker's fault tree for this application decides. It points to the compressor assembly.</span></td><td><span class="pill ok">PASS</span></td></tr>
+        <tr><td><b>3 · Nothing cheaper first</b><br><span class="d">Software current and charge correct: no update or recharge would fix it.</span></td><td><span class="pill ok">PASS</span></td></tr>
+        <tr><td><b>4 · Oil and machine</b><br><span class="d">A shared PAG circuit risks contaminating the POE oil.</span></td><td><span class="pill cd">PARTNER</span></td></tr>
+        <tr><td><b>5 · High voltage</b><br><span class="d">No authorised person logged (NF C 18-550 in France).</span></td><td><span class="pill cd">PARTNER</span></td></tr>
+      </table>
     </div>
-  </div>
-
-  <h2>Where this core is</h2>
-  <div class="box">
-    <div class="track">
-      <div class="on"><i></i>Fitted</div>
-      <div class="now"><i></i>Pickup booked</div>
-      <div><i></i>At remanufacturer</div>
-      <div><i></i>Graded, deposit back</div>
+    <div class="verdict">
+      <div class="big">CONDITIONAL GO<br><span style="font-size:15px">+ partner</span></div>
+      <div style="font-size:15px">Order the unit. The partner confirms the diagnosis with the maker's procedure before fitting. If the compressor is not at fault, the unopened unit returns free and the driver pays ≈ €110.</div>
     </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="box"><b>The other outcomes</b><p style="font-size:15px"><span class="pill ok">GO</span> the garage fits it itself · <span class="pill na">REFER</span> a legal, technical or equipment limit · <span class="pill na">NO-GO</span> the compressor is not the cause.</p></div>
+      <div class="box t"><b>How it will be measured</b><p style="font-size:15px">Pilot targets: ≥ 93% of GO and Conditional GO cases confirmed at fitting; ≤ 10% of NO-GO cases later found to need a compressor.</p></div>
+    </div>
+    <div class="btns"><button type="button" data-say="Demo: the live service would book a partner, usually within 48 h, with the price quoted before the visit.">Book a partner</button></div>
+    <div class="msg" role="status"></div>
+  </section>
+
+  <!-- RECORD -->
+  <section data-v="record" hidden>
+    <h2>Fit record</h2>
+    <p class="lead">Filled in at the car by the partner and the garage. It is the proof behind a warranty claim and the data the remanufacturer learns from.</p>
+    <div class="box">
+      <table>
+        <tr><th>Check</th><th>Entry</th><th></th></tr>
+        <tr><td>Diagnosis confirmed with the maker's procedure</td><td>Compressor assembly</td><td class="n"><span class="pill ok">✓</span></td></tr>
+        <tr><td>Old oil inspected</td><td>Dark, no metal particles</td><td class="n"><span class="pill ok">✓</span></td></tr>
+        <tr><td>Circuit cleaned, filter-drier replaced</td><td>Kit part used</td><td class="n"><span class="pill ok">✓</span></td></tr>
+        <tr><td>Oil</td><td>POE, dose to the maker's value</td><td class="n"><span class="pill ok">✓</span></td></tr>
+        <tr><td>Vacuum and leak test</td><td>Held, no leak</td><td class="n"><span class="pill ok">✓</span></td></tr>
+        <tr><td>Charge</td><td>By weight, per the bonnet label</td><td class="n"><span class="pill ok">✓</span></td></tr>
+        <tr><td>Insulation resistance after fit</td><td>Within the maker's limit</td><td class="n"><span class="pill ok">✓</span></td></tr>
+        <tr><td>Performance test, codes after test drive</td><td>Cooling OK, no codes</td><td class="n"><span class="pill ok">✓</span></td></tr>
+      </table>
+      <div class="photos" aria-label="Photo slots"><div>Photo: old unit and label</div><div>Photo: old oil sample</div><div>Photo: new unit fitted</div></div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="box"><b>Who did what</b><p style="font-size:15px">Partner (HV-authorised, POE-only machine): power-down, refrigerant work, fit, insulation test. Garage: access, parts, test drive, invoice.</p></div>
+      <div class="box t"><b>What it produces</b><p style="font-size:15px">A one-page summary for the driver · the warranty record · the core label, printed and linked to this job.</p></div>
+    </div>
+    <h2>Traceability</h2>
+    <div class="chain"><span>Fit-Check ID</span><em>→</em><span>Order</span><em>→</em><span>Fit record</span><em>→</em><span>Core label</span><em>→</em><span>Grading</span></div>
+    <p class="lead" style="margin-top:8px">One ID, <span class="mono">FF-26-0412-7731</span>, links every step, so a claim or a returned core can be traced to how the unit was fitted.</p>
+    <div class="btns"><button type="button" data-say="Demo: the live service would send the summary to the driver and store the warranty record.">Send summary to driver</button></div>
+    <div class="msg" role="status"></div>
+  </section>
+
+  <!-- CORE -->
+  <section data-v="core" hidden>
+    <h2>Where this core is</h2>
+    <p class="lead">The old unit from the same job, on its way back to the remanufacturer.</p>
+    <div class="box">
+      <table>
+        <tr><th>Stage</th><th>Date</th><th></th></tr>
+        <tr><td>Removed, packed in the new unit's box</td><td>12 Apr 2026</td><td class="n"><span class="pill ok">done</span></td></tr>
+        <tr><td>Pickup on the next wholesaler run</td><td>booked</td><td class="n"><span class="pill cd">now</span></td></tr>
+        <tr><td>Received by the remanufacturer</td><td>—</td><td class="n"><span class="pill na">next</span></td></tr>
+        <tr><td>Graded, deposit credited (target 10 days)</td><td>—</td><td class="n"><span class="pill na">next</span></td></tr>
+      </table>
+    </div>
+    <h2>Before the driver collects it</h2>
+    <ol class="steps">
+      <li data-n="1"><b>Keep it sealed in the original box</b><p>High-voltage part with oil inside: do not open or dismantle it. Caps on all ports.</p></li>
+      <li data-n="2"><b>The same QR label stays on the box</b><p>It links the core to the fit record, so it can be graded quickly and its failure analysed.</p></li>
+      <li data-n="3"><b>Hand it to the wholesaler driver</b><p>No separate courier and no extra form.</p></li>
+    </ol>
+    <div class="grid2" style="margin-top:12px">
+      <div class="box t"><b>Why the core matters</b><p style="font-size:15px">A complete, traced core can be remanufactured again. Linked to the fit record, it shows why units fail, which improves the next one.</p></div>
+      <div class="box a"><b>Deposit €180</b><p style="font-size:15px">Credited once the core is graded complete. Missing or opened parts reduce the refund; the result appears here.</p></div>
+    </div>
+    <div class="btns"><button type="button" data-say="Demo: the live service would confirm pickup on the next wholesaler delivery run.">Confirm pickup</button></div>
+    <div class="msg" role="status"></div>
+  </section>
+
+  <div class="foot">
+    <b>Demo only.</b> Vehicle, VIN, dates, test entries and prices are sample values from Team 31's proposal, not live data. This page is not repair instructions: always follow the vehicle maker's procedure and local high-voltage rules. Prices exclude VAT. In the proposal: Fit-Check (slide 6), launch materials (slides 16–17), pilot targets (slide 14).
   </div>
-
-  <h2>Before the driver collects it</h2>
-  <ol class="steps">
-    <li data-n="1"><b>Keep it sealed in the original box</b><p>High-voltage part: do not open or dismantle it. Caps on all ports.</p></li>
-    <li data-n="2"><b>Same QR label stays on the box</b><p>It links the core to the fit record, so a usable core can be graded quickly.</p></li>
-    <li data-n="3"><b>Hand it to the wholesaler driver</b><p>No separate courier. The deposit returns once the core is graded as complete.</p></li>
-  </ol>
-
-  <div class="grid2" style="margin-top:12px">
-    <div class="box t"><b>Why the fit record matters</b><p style="margin:4px 0 0">It shows the right oil, seals and test were used, so a warranty claim is easier to settle and the remanufacturer learns why the unit failed.</p></div>
-    <div class="box a"><b>Core not complete?</b><p style="margin:4px 0 0">Missing or opened parts reduce the deposit refund. The grading result appears here.</p></div>
-  </div>
-  <div class="btns"><button id="pick" type="button">Confirm pickup</button></div>
-  <div class="msg" id="msg-core" role="status"></div>
-</section>
-
-<p class="note"><b>Demo only.</b> Prototype by Team 31 for the Reman Challenge 2026. The vehicle, garage case, dates and prices are sample values from our proposal, not live data, and this page is not repair instructions. Always follow the vehicle maker's procedure.
-<span class="switch"><a href="#eac-88370-76020">Show part label view</a><a href="#core-FF-26-0412-7731">Show core label view</a></span></p>
 </main>
 <script>
 {
-  const part=document.getElementById('v-part'), core=document.getElementById('v-core');
-  const show=()=>{const h=location.hash.slice(1).toLowerCase();const c=h.startsWith('core');core.hidden=!c;part.hidden=c;};
-  window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0);});
-  show();
-  const say=(id,t)=>{document.getElementById(id).textContent=t;};
-  document.getElementById('book').addEventListener('click',()=>say('msg-part','Demo: in the live service this books a partner with the right machine, usually within 48 h.'));
-  document.getElementById('call').addEventListener('click',()=>say('msg-part','Demo: in the live service this starts a remote expert session.'));
-  document.getElementById('pick').addEventListener('click',()=>say('msg-core','Demo: in the live service this confirms pickup on the next wholesaler delivery run.'));
+  const views=[
+    {id:'eac',tab:'Part label',stage:0,head:'Box label · reman electric A/C compressor',title:'OE 88370-76020',sub:'Cross-ref. DENSO DCP51011 · Lexus CT 200h, listed for 2011–13',stamp:'CONDITIONAL GO',small:'partner needed',a:true,
+     facts:[['Sample vehicle','2012 Lexus CT 200h'],['Fit-Check ID','FF-26-0412-7731'],['Garage price, bundle','€742'],['Core deposit','€180, refunded']]},
+    {id:'check',tab:'Fit-Check',stage:0,head:'Fit-Check · decision before ordering',title:'FF-26-0412-7731',sub:'Lexus CT 200h 2012 · OE 88370-76020',stamp:'CONDITIONAL GO',small:'partner confirms',a:true,
+     facts:[['Rules passed','3 of 5'],['Partner needed for','oil, high voltage'],['If not at fault','unit back free'],['Driver pays then','≈ €110']]},
+    {id:'record',tab:'Fit record',stage:3,head:'Fit record · proof of the job',title:'Fitted 12 Apr 2026',sub:'FF-26-0412-7731 · partner visit, 1.5 h garage labour',stamp:'RECORD COMPLETE',small:'8 of 8 checks',a:false,
+     facts:[['Checks','8 of 8'],['Photos','3'],['Driver summary','ready'],['Warranty record','linked']]},
+    {id:'core',tab:'Core return',stage:4,head:'Core return label',title:'FF-26-0412-7731',sub:'Used eAC from 2012 Lexus CT 200h · OE 88370-76020',stamp:'PICKUP BOOKED',small:'next wholesaler run',a:false,
+     facts:[['Removed','12 Apr 2026'],['Fit record','complete'],['Deposit','€180, to be credited'],['Return route','via wholesaler']]}
+  ];
+  const stages=['Check','Order','Fit','Prove','Return'];
+  const label=document.getElementById('label'),track=document.getElementById('track'),tabs=document.getElementById('tabs');
+  const pick=()=>{const h=location.hash.slice(1).toLowerCase();return views.find(v=>h.startsWith(v.id))||views[0];};
+  const render=()=>{
+    const v=pick();
+    label.innerHTML=`<div class="lhead"><span>${v.head}</span><span class="mono">FirstFix</span></div><div class="lbody"><div><h1>${v.title}</h1><div class="sub">${v.sub}</div></div><div class="stamp${v.a?' a':''}">${v.stamp}<small>${v.small}</small></div><div class="facts">${v.facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div></div>`;
+    track.innerHTML=stages.map((s,i)=>`<a class="${i<v.stage?'done':i===v.stage?'now':''}"><i></i>${s}</a>`).join('');
+    tabs.innerHTML=views.map(x=>`<a href="#${x.id}"${x.id===v.id?' aria-current="page"':''}>${x.tab}</a>`).join('');
+    document.querySelectorAll('section[data-v]').forEach(s=>{s.hidden=s.dataset.v!==v.id;});
+    document.querySelectorAll('.msg').forEach(m=>{m.textContent='';});
+  };
+  window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
+  document.addEventListener('click',e=>{const b=e.target.closest('button[data-say]');if(!b)return;b.closest('section').querySelector('.msg').textContent=b.dataset.say;});
+  render();
 }
 </script>
 </body></html>
