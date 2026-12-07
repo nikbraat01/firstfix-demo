@@ -73,6 +73,14 @@ button.g{background:transparent;color:var(--tealk)}
 .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:700}
 .chain span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
 .chain em{font-style:normal;color:var(--mut)}
+.q{border:0;padding:0;margin:0 0 14px}.q legend{font-weight:800;font-size:15.5px;margin-bottom:6px;padding:0}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:15px;min-height:44px}
+.q label:has(input:checked){border-color:var(--teal);background:var(--tl)}
+.q input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--teal)}
+.verdict.go{background:var(--tl)}.verdict.go .big{color:var(--tealk)}
+.verdict.no{background:light-dark(#fbe3e6,#3d1d24)}.verdict.no .big{color:light-dark(#b0303f,#ff8f9c)}
+.verdict.rf{background:light-dark(#eef1f3,#1c3346)}.verdict.rf .big{color:var(--ink)}
+.pill.st{background:light-dark(#fbe3e6,#3d1d24);color:light-dark(#b0303f,#ff8f9c)}
 .foot{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mut)}
 .foot b{color:var(--ink)}
 [hidden]{display:none!important}
@@ -120,7 +128,7 @@ button.g{background:transparent;color:var(--tealk)}
         <tr><td class="d">Dealer: new OE €1,690 + 3.5 h × €110 + €60</td><td class="n d">2,135.00</td></tr>
       </table>
     </div>
-    <div class="btns"><button type="button" data-say="Demo: the live service would open Fit-Check for this VIN.">Start Fit-Check</button><button type="button" class="g" data-say="Demo: the live service would start a remote expert session.">Call an expert</button></div>
+    <div class="btns"><button type="button" onclick="location.hash='try'">Try Fit-Check yourself</button><button type="button" class="g" data-say="Demo: the live service would start a remote expert session.">Call an expert</button></div>
     <div class="msg" role="status"></div>
   </section>
 
@@ -162,6 +170,39 @@ button.g{background:transparent;color:var(--tealk)}
     </div>
     <div class="btns"><button type="button" data-say="Demo: the live service would book a partner, within 48 h outside summer, with the price band quoted before the visit.">Book a partner</button></div>
     <div class="msg" role="status"></div>
+  </section>
+
+  <!-- TRY -->
+  <section data-v="try" hidden>
+    <h2>Try Fit-Check yourself</h2>
+    <p class="lead">Change any answer and the decision updates. The six screening steps of our proposal, grouped into five rules and applied to the launch application; the insulation check is done at the car, per the maker. A demo, not a diagnostic tool.</p>
+    <form id="tf" class="box" onsubmit="return false">
+      <fieldset class="q"><legend>1 · Vehicle (from the VIN)</legend>
+        <label><input type="radio" name="veh" value="ct12" checked> Lexus CT 200h, 2012</label>
+        <label><input type="radio" name="veh" value="ct16"> Lexus CT 200h, 2016</label>
+        <label><input type="radio" name="veh" value="oth"> Another hybrid, not yet covered</label>
+      </fieldset>
+      <fieldset class="q"><legend>2 · Fault evidence</legend>
+        <label><input type="radio" name="flt" value="comp" checked> Compressor motor or inverter code, persists after clearing; the maker's fault tree points to the compressor</label>
+        <label><input type="radio" name="flt" value="else"> Code present, but the maker's fault tree points elsewhere (wiring, A/C control unit)</label>
+        <label><input type="radio" name="flt" value="none"> No code, just no cooling</label>
+      </fieldset>
+      <fieldset class="q"><legend>3 · Something cheaper first?</legend>
+        <label><input type="checkbox" name="sw"> A software update is pending</label>
+        <label><input type="checkbox" name="low"> Refrigerant charge is low or leaking</label>
+      </fieldset>
+      <fieldset class="q"><legend>4 · Your workshop</legend>
+        <label><input type="checkbox" name="poe"> A/C machine with a dedicated POE circuit</label>
+        <label><input type="checkbox" name="hv"> HV-authorised technician on the team</label>
+      </fieldset>
+      <button type="button" class="g" id="treset">Reset to the sample case</button>
+    </form>
+    <div class="verdict" id="tv" aria-live="polite"></div>
+    <div class="box" style="margin-top:12px"><table id="trules"></table></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="box t" id="tnext"></div>
+      <div class="box"><b>Why garages can trust it</b><p style="font-size:15px">Each answer shows the rule behind it. In the pilot, the share of GO and Conditional GO cases confirmed at fitting is measured and shown per application (target ≥ 93%).</p></div>
+    </div>
   </section>
 
   <!-- RECORD -->
@@ -221,7 +262,7 @@ button.g{background:transparent;color:var(--tealk)}
   </section>
 
   <div class="foot">
-    <b>Demo only.</b> Vehicle, VIN, dates, test entries and prices are sample values from Team 31's proposal, not live data. This page is not repair instructions: always follow the vehicle maker's procedure and local high-voltage rules. Prices exclude VAT. In the proposal: field check (slide 4), Fit-Check (slide 7), pilot targets (slide 15), launch materials (slides 17–18).
+    <b>Demo only.</b> Vehicle, VIN, dates, test entries and prices are sample values from Team 31's proposal, not live data. This page is not repair instructions: always follow the vehicle maker's procedure and local high-voltage rules. Prices exclude VAT. The PDF proposal covers the field check, the Fit-Check rules, the pilot targets and the launch materials.
   </div>
 </main>
 <script>
@@ -229,8 +270,10 @@ button.g{background:transparent;color:var(--tealk)}
   const views=[
     {id:'eac',tab:'Part label',stage:0,head:'Box label · reman electric A/C compressor',title:'OE 88370-76020',sub:'Cross-ref. DENSO DCP51011 · Lexus CT 200h, listed for 2011–13',stamp:'CONDITIONAL GO',small:'partner needed',a:true,
      facts:[['Sample vehicle','2012 Lexus CT 200h'],['Fit-Check ID','FF-26-0412-7731'],['Garage price, bundle','€742'],['Core deposit','€180, refunded']]},
-    {id:'check',tab:'Fit-Check',stage:0,head:'Fit-Check · decision before ordering',title:'FF-26-0412-7731',sub:'Lexus CT 200h 2012 · OE 88370-76020',stamp:'CONDITIONAL GO',small:'partner confirms',a:true,
+    {id:'check',tab:'Fit-Check result',stage:0,head:'Fit-Check · decision before ordering',title:'FF-26-0412-7731',sub:'Lexus CT 200h 2012 · OE 88370-76020',stamp:'CONDITIONAL GO',small:'partner confirms',a:true,
      facts:[['Rules passed','3 of 5'],['Partner needed for','oil, high voltage'],['If not at fault','unit back free'],['Driver pays then','≈ €110']]},
+    {id:'try',tab:'Try it yourself',stage:0,head:'Fit-Check simulator · demo rules',title:'Try it yourself',sub:'Five rules, applied live to your answers',stamp:'—',small:'',a:true,
+     facts:[['Rules','5, in order'],['Possible outcomes','4'],['Time','≈ 30 seconds'],['Cost to the garage','free']]},
     {id:'record',tab:'Fit record',stage:3,head:'Fit record · proof of the job',title:'Fitted 12 Apr 2026',sub:'FF-26-0412-7731 · partner visit, 1.5 h garage labour',stamp:'RECORD COMPLETE',small:'8 of 8 checks',a:false,
      facts:[['Checks','8 of 8'],['Photos','3'],['Driver summary','ready'],['Warranty record','linked']]},
     {id:'core',tab:'Core return',stage:4,head:'Core return label',title:'FF-26-0412-7731',sub:'Used eAC from 2012 Lexus CT 200h · OE 88370-76020',stamp:'PICKUP BOOKED',small:'next wholesaler run',a:false,
@@ -241,7 +284,7 @@ button.g{background:transparent;color:var(--tealk)}
   const pick=()=>{const h=location.hash.slice(1).toLowerCase();return views.find(v=>h.startsWith(v.id))||views[0];};
   const render=()=>{
     const v=pick();
-    label.innerHTML=`<div class="lhead"><span>${v.head}</span><span class="mono">FirstFix</span></div><div class="lbody"><div><h1>${v.title}</h1><div class="sub">${v.sub}</div></div><div class="stamp${v.a?' a':''}">${v.stamp}<small>${v.small}</small></div><div class="facts">${v.facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div></div>`;
+    label.innerHTML=`<div class="lhead"><span>${v.head}</span><span class="mono">FirstFix</span></div><div class="lbody"><div><h1>${v.title}</h1><div class="sub">${v.sub}</div></div><div id="stamp" class="stamp${v.a?' a':''}">${v.stamp}<small>${v.small}</small></div><div class="facts">${v.facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div></div>`;
     track.innerHTML=stages.map((s,i)=>`<a class="${i<v.stage?'done':i===v.stage?'now':''}"><i></i>${s}</a>`).join('');
     tabs.innerHTML=views.map(x=>`<a href="#${x.id}"${x.id===v.id?' aria-current="page"':''}>${x.tab}</a>`).join('');
     document.querySelectorAll('section[data-v]').forEach(s=>{s.hidden=s.dataset.v!==v.id;});
@@ -250,6 +293,40 @@ button.g{background:transparent;color:var(--tealk)}
   window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
   document.addEventListener('click',e=>{const b=e.target.closest('button[data-say]');if(!b)return;b.closest('section').querySelector('.msg').textContent=b.dataset.say;});
   render();
+
+  const tf=document.getElementById('tf');
+  const ev=()=>{
+    const f=new FormData(tf),veh=f.get('veh'),flt=f.get('flt'),sw=f.has('sw'),low=f.has('low'),poe=f.has('poe'),hv=f.has('hv');
+    const ref=veh==='ct12'?'OE 88370-76020 (DENSO DCP51011)':veh==='ct16'?'OE 88370-76010 (later model years)':'—';
+    const R=[];let out='GO',why='',stop=false;
+    if(veh==='oth'){R.push(['1 · Reference','Not one of the 2–3 verified launch applications.','st','REFER']);out='REFER';why='Not yet a verified application: we refer you to a specialist rather than guess.';stop=true;}
+    else R.push(['1 · Reference','VIN gives '+ref+'.','ok','PASS']);
+    if(!stop){
+      if(flt==='comp')R.push(['2 · Fault path','The maker\'s fault tree points to the compressor assembly (inverter integrated).','ok','PASS']);
+      else{R.push(['2 · Fault path',flt==='else'?'The maker\'s tree points elsewhere: the compressor is not the cause.':'No code: the cause is not yet known.','st','STOP']);out='NO-GO';why=flt==='else'?'Follow the maker\'s fault tree for wiring or the A/C control unit; do not order a compressor.':'Diagnose first. A €39 remote expert session can help.';stop=true;}
+    }
+    if(!stop){
+      if(sw||low){R.push(['3 · Nothing cheaper first',(sw?'Software update pending. ':'')+(low?'Charge low or leaking.':''),'st','STOP']);out='NO-GO';why=(sw?'Install the update':'Find and fix the leak, recharge')+', then run Fit-Check again.';stop=true;}
+      else R.push(['3 · Nothing cheaper first','Software current, charge correct.','ok','PASS']);
+    }
+    if(!stop){
+      R.push(['4 · Oil and machine',poe?'Dedicated POE circuit: no contamination risk.':'Shared PAG circuit risks contaminating the POE oil.',poe?'ok':'cd',poe?'PASS':'PARTNER']);
+      R.push(['5 · High voltage',hv?'HV-authorised technician logged.':'No authorised person logged (NF C 18-550 in France).',hv?'ok':'cd',hv?'PASS':'PARTNER']);
+      if(!poe||!hv){out='CONDITIONAL GO';why='Order the unit; a partner '+(!poe&&!hv?'with a POE-only machine and HV authorisation':!poe?'with a POE-only machine':'with HV authorisation')+' confirms the fault and does that part of the job. Price band quoted before the visit.';}
+      else why='Order the bundle and fit it yourself, with the kit, the model procedure and the fit record.';
+    }
+    const cls=out==='GO'||out==='CONDITIONAL GO'?(out==='GO'?'go':''):out==='REFER'?'rf':'no';
+    const tv=document.getElementById('tv');tv.className='verdict '+cls;
+    tv.innerHTML=`<div class="big">${out}${out==='CONDITIONAL GO'?'<br><span style="font-size:15px">+ partner</span>':''}</div><div style="font-size:15px">${why}</div>`;
+    document.getElementById('trules').innerHTML='<tr><th>Rule</th><th>Result</th></tr>'+R.map(r=>`<tr><td><b>${r[0]}</b><br><span class="d">${r[1]}</span></td><td><span class="pill ${r[2]}">${r[3]}</span></td></tr>`).join('')+(stop&&R.length<5?`<tr><td colspan="2" class="d">Later rules not reached: Fit-Check stops at the first failed rule.</td></tr>`:'');
+    const nx={'GO':'<b>Next</b><p style="font-size:15px">Bundle €742 to the garage (unit €663 + €79), next-day delivery from the usual wholesaler.</p>','CONDITIONAL GO':'<b>Next</b><p style="font-size:15px">Bundle €742 + partner visit, ≈ €240 standard band on the driver\'s invoice. Not at fault: the unopened unit returns free; the driver pays ≈ €110.</p>','NO-GO':'<b>Next</b><p style="font-size:15px">No order, nothing to return. The garage avoids a wrong €663 part and a comeback.</p>','REFER':'<b>Next</b><p style="font-size:15px">A correct referral is a success: logged, with the reason, so the application can be added later.</p>'};
+    document.getElementById('tnext').innerHTML=nx[out];
+    const st=document.getElementById('stamp');if(st&&pick().id==='try'){st.className='stamp'+(out==='GO'?'':' a');st.innerHTML=out+'<small>'+(out==='CONDITIONAL GO'?'partner needed':out==='GO'?'fit it yourself':out==='NO-GO'?'do not order':'specialist')+'</small>';}
+  };
+  tf.addEventListener('change',ev);
+  document.getElementById('treset').addEventListener('click',()=>{tf.reset();ev();});
+  window.addEventListener('hashchange',ev);
+  ev();
 }
 </script>
 </body></html>
