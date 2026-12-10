@@ -1,332 +1,736 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>FirstFix eAC demo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0e2a3b">
+<title>FirstFix eAC · concept demo</title>
 <style>
-/* VOICE: a calm, exact workshop tool read on a phone at the car; every value has a reason.
-   IDEA: the job file behind one box label: scan, check, fit, prove, return.
-   PICTURE: the printed label card with its status stamp, then a five-stage job track.
-   COLOUR and TYPE: FirstFix deck colours, navy, teal go, amber condition; Source Sans 3, mono for codes.
-   LAYOUT: one column up to 760px; app bar, jury note, label card, stage track, tabbed job file. */
-:root{color-scheme:light dark;--bg:light-dark(#f2f5f7,#0a1b26);--card:light-dark(#fff,#112838);--ink:light-dark(#13222e,#e6eef2);--mut:light-dark(#5b6773,#9fb1bd);--line:light-dark(#dde4e8,#24435b);--navy:#0e2a3b;--teal:#00a19a;--tealk:light-dark(#00807a,#3fd0c7);--amb:#e7a325;--ambk:light-dark(#9a6a0c,#f2c25a);--tl:light-dark(#e6f6f5,#0f3a3f);--al:light-dark(#fff3d6,#3a3017);--sh:0 10px 30px rgba(14,42,59,.16)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f2f5f7;--card:#fff;--ink:#13222e;--mut:#56636e;--line:#dce3e8;--navy:#0e2a3b;--teal:#00a19a;--tk:#007a74;--tl:#e3f5f4;--amb:#e7a325;--ak:#8a5e08;--al:#fff3d6;--red:#b0303f;--rl:#fbe5e8;--gl:#eef1f3;--sh:0 6px 22px rgba(14,42,59,.10)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
-.top{background:var(--navy);color:#fff;padding:12px max(5vw,16px) 76px}
-.bar{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:21px;display:flex;align-items:center;gap:8px}.brand b{color:#5fd3cb}
-.brand svg{width:26px;height:26px}
-.demo{font-size:13px;font-weight:700;background:var(--amb);color:#13222e;border-radius:999px;padding:3px 10px}
-.judge{max-width:760px;margin:12px auto 0;font-size:14.5px;color:#cfe0e6;line-height:1.45}
-.judge b{color:#fff}
-main{max-width:760px;margin:-58px auto 0;padding:0 max(4vw,14px) 44px}
-.label{background:var(--card);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
-.lhead{display:flex;justify-content:space-between;align-items:center;gap:10px;background:light-dark(#f5f8f9,#0e2231);border-bottom:1px dashed var(--line);padding:10px 18px;font-size:13px;color:var(--mut);font-weight:700}
-.lbody{padding:16px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
-.lbody h1{font-size:clamp(28px,6.4vw,38px);line-height:1.05;margin:0 0 6px;letter-spacing:-.2px}
-.sub{color:var(--mut);font-size:15px}
-.stamp{border:3px solid var(--teal);color:var(--tealk);border-radius:12px;padding:8px 12px;text-align:center;font-weight:800;font-size:19px;line-height:1.1;transform:rotate(-4deg);white-space:nowrap}
-.stamp small{display:block;font-size:12px;font-weight:700}
-.stamp.a{border-color:var(--amb);color:var(--ambk)}
-.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px 16px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
-.facts span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
-.facts b{white-space:nowrap}
-.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:18px 0 6px}
-.track a{display:block;color:var(--mut);font-size:13px;text-align:center;font-weight:600}
-.track i{display:block;height:7px;border-radius:4px;background:var(--line);margin-bottom:6px}
-.track .done i{background:var(--teal)}.track .done{color:var(--ink)}
-.track .now i{background:var(--amb)}.track .now{color:var(--ink);font-weight:800}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
-.tabs a{text-decoration:none;font-weight:700;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:44px;display:flex;align-items:center}
-.tabs a[aria-current=page]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
-h2{font-size:21px;line-height:1.2;margin:26px 0 4px}
-.lead{color:var(--mut);margin:0 0 12px;font-size:15.5px}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.steps li{background:var(--card);border-radius:12px;padding:12px 14px 12px 56px;position:relative;border:1px solid var(--line)}
-.steps li::before{content:attr(data-n);position:absolute;left:13px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--teal)}
-.steps b{display:block}.steps p{margin:2px 0 0;color:var(--mut);font-size:15px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.box.t{background:var(--tl);border-color:transparent}.box.a{background:var(--al);border-color:transparent}
-.box ul{margin:6px 0 0;padding-left:18px}.box p{margin:4px 0 0}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:6px 8px 6px 0;border-bottom:2px solid var(--line)}
-td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
-td.n{text-align:right;white-space:nowrap;font-weight:700;padding-right:0}
-tr.tot td{border-bottom:0;font-weight:800}
-.d{color:var(--mut);font-size:14.5px}
-.pill{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.ok{background:var(--tl);color:var(--tealk)}.cd{background:var(--al);color:var(--ambk)}.na{background:light-dark(#eef1f3,#1c3346);color:var(--mut)}
-.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--al);border-radius:14px;padding:16px;margin-top:12px}
-.verdict .big{font-weight:800;font-size:22px;line-height:1.1;color:var(--ambk)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
-button.g{background:transparent;color:var(--tealk)}
-.msg{margin-top:10px;font-size:15px;font-weight:600;color:var(--tealk);min-height:1.5em}
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.photos div{aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 10px);display:grid;place-items:center;text-align:center;font-size:12.5px;color:var(--mut);font-weight:700;padding:4px}
-.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:700}
-.chain span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
-.chain em{font-style:normal;color:var(--mut)}
-.q{border:0;padding:0;margin:0 0 14px}.q legend{font-weight:800;font-size:15.5px;margin-bottom:6px;padding:0}
-.q label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:15px;min-height:44px}
-.q label:has(input:checked){border-color:var(--teal);background:var(--tl)}
-.q input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--teal)}
-.verdict.go{background:var(--tl)}.verdict.go .big{color:var(--tealk)}
-.verdict.no{background:light-dark(#fbe3e6,#3d1d24)}.verdict.no .big{color:light-dark(#b0303f,#ff8f9c)}
-.verdict.rf{background:light-dark(#eef1f3,#1c3346)}.verdict.rf .big{color:var(--ink)}
-.pill.st{background:light-dark(#fbe3e6,#3d1d24);color:light-dark(#b0303f,#ff8f9c)}
-.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mut)}
-.foot b{color:var(--ink)}
+html{scroll-padding-top:70px;scroll-padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+a{color:var(--tk)}
 [hidden]{display:none!important}
-@media(max-width:560px){.tabs a{font-size:14px;padding:8px 12px}.lbody{grid-template-columns:1fr}.stamp{justify-self:start}.track a{font-size:11.5px}.verdict{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:no-preference){.stamp{animation:pop .45s ease-out}@keyframes pop{from{transform:rotate(-4deg) scale(1.35);opacity:0}}}
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;padding:8px max(14px,calc(50vw - 380px));display:flex;align-items:center;gap:8px;min-height:56px}
+.brand{font-weight:800;font-size:19px;display:flex;align-items:center;gap:7px;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand b{color:#5fd3cb}.brand svg{width:24px;height:24px;flex:none}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap;line-height:1.5}
+.hd .pill{background:var(--amb);color:#13222e}
+.hbtn{min-height:40px;padding:0 12px;border-radius:9px;border:1.5px solid #5fd3cb;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+/* layout */
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+body.touring main{padding-bottom:calc(330px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(25px,6.6vw,34px);line-height:1.12;margin:6px 0 8px;letter-spacing:-.2px}
+h2{font-size:20px;line-height:1.25;margin:22px 0 6px}
+h3{font-size:16.5px;margin:0 0 4px}
+p{margin:0 0 10px}
+.lead{color:var(--mut);font-size:15.5px}
+.kick{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tk);margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin:10px 0;box-shadow:var(--sh)}
+.card.t{background:var(--tl);border-color:#bfe6e3;box-shadow:none}
+.card.a{background:var(--al);border-color:#f0dba8;box-shadow:none}
+.card.r{background:var(--rl);border-color:#f1c3c9;box-shadow:none}
+.card.g{background:var(--gl);box-shadow:none}
+.d{color:var(--mut);font-size:14.5px}
+.small{font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+ul.tight{margin:4px 0 0;padding-left:18px}ul.tight li{margin:2px 0}
+/* buttons */
+button,.btn{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border-radius:11px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2}
+.btn.o,button.o{background:#fff;color:var(--tk)}
+button.w{border-color:var(--red);background:#fff;color:var(--red)}
+.btn.big{min-height:56px;font-size:18px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row>*{flex:1 1 150px}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+/* hero */
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:18px 16px 16px;margin-top:4px}
+.hero h1{color:#fff}.hero h1 em{font-style:normal;color:#5fd3cb}
+.hero p{color:#cfe0e6;font-size:15.5px}
+.hero .btn.o{background:transparent;color:#fff;border-color:#5fd3cb}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+.flow a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-weight:800;font-size:14px;line-height:1.2;min-height:64px}
+.flow a span{display:block;font-weight:600;font-size:12px;color:var(--mut);margin-top:3px}
+.flow a i{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 5px;border-radius:50%;background:var(--teal);color:#fff;font-style:normal;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:21px;line-height:1.15}
+.kpi span{font-size:13px;color:var(--mut);display:block}
+/* fit-check */
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px 0 6px}
+.chips button{min-height:44px;font-size:14px;padding:0 8px;border-width:1.5px;background:#fff;color:var(--ink);border-color:var(--line);border-radius:999px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.prog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:8px 0 4px}
+.prog button{min-height:40px;padding:0;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--mut);font-size:14px}
+.prog button.done{background:var(--tl);border-color:var(--teal);color:var(--tk)}
+.prog button.now{background:var(--navy);border-color:var(--navy);color:#fff}
+.prog button.skip{background:var(--gl);color:#9aa6af;border-style:dashed}
+.q h3{font-size:18px;margin-bottom:2px}
+.opt{display:flex;width:100%;text-align:left;justify-content:flex-start;align-items:flex-start;gap:10px;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;min-height:56px;font-weight:600;font-size:15.5px}
+.opt::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #9aa6af;margin-top:1px}
+.opt[aria-pressed=true]{border-color:var(--teal);background:var(--tl)}
+.opt[aria-pressed=true]::before{border:6px solid var(--teal)}
+.opt small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:2px}
+.verdict{border-radius:14px;padding:14px 15px;margin:10px 0;background:var(--al);border:2px solid var(--amb)}
+.verdict .big{font-weight:900;font-size:24px;line-height:1.1;color:var(--ak)}
+.verdict .sub{font-weight:800;font-size:15px;color:var(--ak);margin-bottom:6px}
+.verdict.go{background:var(--tl);border-color:var(--teal)}.verdict.go .big,.verdict.go .sub{color:var(--tk)}
+.verdict.no{background:var(--rl);border-color:var(--red)}.verdict.no .big,.verdict.no .sub{color:var(--red)}
+.verdict.rf{background:var(--gl);border-color:#8d9aa4}.verdict.rf .big,.verdict.rf .sub{color:var(--ink)}
+.rules{list-style:none;margin:6px 0 0;padding:0}
+.rules li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.rules li b{display:block;font-size:14.5px}
+.rules .d{font-size:13.5px}
+.ok{background:var(--tl);color:var(--tk)}.cd{background:var(--al);color:var(--ak)}.st{background:var(--rl);color:var(--red)}.na{background:var(--gl);color:var(--mut)}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--tk);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"\25B8";display:inline-block;transition:transform .2s}
+details[open]>summary::before{transform:rotate(90deg)}
+.routes{display:grid;gap:8px}
+.route{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;position:relative}
+.route h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:17px}
+.route h3 span{font-size:16px;color:var(--tk);white-space:nowrap}
+.route.rec{border-color:var(--teal);box-shadow:0 0 0 3px var(--tl)}
+.route.rec::after{content:"Recommended here";position:absolute;top:-11px;right:12px;background:var(--teal);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px}
+.route.dim{opacity:.6}
+.route ul{margin:4px 0 0;padding-left:18px;font-size:14.5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.seg button{min-height:48px;font-size:14.5px;padding:0 8px;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{padding:7px 6px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-size:12.5px;color:var(--mut)}
+td.n{text-align:right;white-space:nowrap;font-weight:700;padding-right:0}
+tr.tot td{font-weight:900;border-bottom:0;font-size:15.5px}
+/* price */
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.fields label{font-size:13.5px;font-weight:700;color:var(--mut);display:block}
+.fields input{width:100%;font:inherit;font-weight:700;font-size:17px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin-top:3px;background:#fff;color:var(--ink)}
+.fields input:focus{border-color:var(--teal)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.compare div{border-radius:12px;padding:10px 12px;background:var(--gl)}
+.compare div.us{background:var(--tl)}
+.compare b{display:block;font-size:22px;line-height:1.2}
+.compare span{font-size:13px;color:var(--mut);display:block}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.checks li:first-child{border-top:0}
+.checks i{flex:none;font-style:normal;font-weight:900;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.say{white-space:pre-wrap;background:#fff;border:1px dashed #9aa6af;border-radius:12px;padding:12px;font-size:15px;margin:8px 0}
+/* job card */
+.rules4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.rules4 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13.5px;line-height:1.35}
+.rules4 b{display:block;font-size:14.5px;margin-bottom:2px}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:13px;margin-top:8px;padding:0}
+.step.on{border-color:var(--teal);background:#f6fcfb}
+.step.lock{opacity:.55}
+.tick{display:flex;width:100%;gap:12px;align-items:flex-start;background:transparent;border:0;color:var(--ink);text-align:left;justify-content:flex-start;padding:12px;min-height:60px;border-radius:13px;font-weight:600}
+.tick .bx{flex:none;width:28px;height:28px;border-radius:8px;border:2.5px solid #8d9aa4;display:grid;place-items:center;color:#fff;font-weight:900;margin-top:1px}
+.step.on .bx{background:var(--teal);border-color:var(--teal)}
+.tick b{display:block;font-size:15.5px}
+.tick small{display:block;font-weight:500;color:var(--mut);font-size:13.5px;margin-top:2px;line-height:1.4}
+.tick .tm{display:block;font-weight:800;color:var(--tk);font-size:13px;margin-top:4px}
+.tag{font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px;background:var(--al);color:var(--ak)}
+.tag.p{background:#e6e9fb;color:#33408f}
+.extra{padding:0 12px 12px 52px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.extra button{min-height:42px;font-size:14px;padding:0 12px}
+.extra input{font:inherit;font-size:15px;min-height:42px;border:1.5px solid var(--line);border-radius:9px;padding:4px 8px;width:7.5em}
+.extra .seg3 button{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.extra .seg3 button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg3{display:flex;gap:6px;flex-wrap:wrap}
+.labelc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;border:2px dashed var(--navy);border-radius:12px;padding:12px;background:#fff}
+.labelc svg{width:118px;height:118px;display:block}
+.labelc b{font-size:16px;display:block}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl li{position:relative;padding:4px 0 10px 26px;font-size:14.5px}
+.tl li::before{content:"";position:absolute;left:5px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.tl li::after{content:"";position:absolute;left:10px;top:23px;bottom:-4px;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl li.dn::before{background:var(--teal)}.tl li.nw::before{background:var(--amb)}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.photos div{aspect-ratio:4/3;border-radius:9px;background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 9px);display:grid;place-items:center;text-align:center;font-size:11.5px;color:var(--mut);font-weight:700;padding:3px}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:4px max(6px,calc(50vw - 380px)) calc(4px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;box-shadow:0 -4px 16px rgba(14,42,59,.08)}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:700;border-radius:10px}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav a[aria-current=page]{color:var(--tk);background:var(--tl)}
+/* tour */
+.tour{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:50;padding:0 10px 8px;pointer-events:none}
+.tour .in{pointer-events:auto;max-width:620px;margin:0 auto;background:var(--navy);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.tour .top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#9fe3dd;letter-spacing:.04em;text-transform:uppercase}
+.tour .top button{min-height:36px;padding:0 10px;background:transparent;border:0;color:#cfe0e6;font-size:14px}
+.tour h3{color:#fff;font-size:17px;margin:2px 0 4px}
+.tour p{color:#dbe8ec;font-size:14.5px;margin:0 0 8px;line-height:1.42}
+.tour .dots{display:flex;gap:4px;margin:0 0 8px}.tour .dots i{flex:1;height:4px;border-radius:2px;background:#2c4c60}.tour .dots i.on{background:#5fd3cb}
+.tour .row{margin-top:0}
+.tour .o{background:transparent;color:#fff;border-color:#5fd3cb}
+.hl{outline:3px solid var(--amb)!important;outline-offset:3px;border-radius:12px;animation:hl 1.2s ease-out 2}
+@keyframes hl{0%{outline-color:rgba(231,163,37,0)}50%{outline-color:var(--amb)}}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--mut)}
+.foot b{color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-size:14.5px;font-weight:600;max-width:min(92vw,520px);box-shadow:var(--sh)}
+@media(min-width:700px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.nav a{font-size:13px}h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="top">
-  <div class="bar">
-    <div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#00a19a"/><path d="M7.5 13.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>First<b>Fix</b> eAC</span></div>
-    <div class="demo">DEMO · prototype, not live</div>
-  </div>
-  <p class="judge"><b>For the Reman Challenge jury:</b> this is what a garage would see after scanning the QR code on a FirstFix box or core label. One sample job, followed from the label to the core return. Prototype by Team 31.</p>
+<header class="hd">
+  <a class="brand" href="#home" aria-label="FirstFix eAC home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#00a19a"/><path d="M7.5 13.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>First<b>Fix</b> eAC</span></a>
+  <span class="pill">Concept demo</span>
+  <button class="hbtn" type="button" data-act="tour" aria-label="Start the 60-second tour">&#9654; Tour</button>
 </header>
+
 <main>
-  <div class="label" id="label"></div>
-  <div class="track" id="track" aria-label="Job stages"></div>
-  <nav class="tabs" id="tabs" aria-label="Job file"></nav>
-
-  <!-- PART -->
-  <section data-v="eac">
-    <h2>Before you open the box</h2>
-    <p class="lead">Four rules printed on the box insert. Each one prevents a known cause of eAC returns.</p>
-    <ol class="steps">
-      <li data-n="1"><b>Run Fit-Check before you order</b><p>VIN, fault code and your equipment decide GO, Conditional GO, REFER or NO-GO. A free return needs a Fit-Check ID.</p></li>
-      <li data-n="2"><b>POE oil only, never PAG</b><p>Electric compressors use insulating POE oil (ND-OIL 11 class). About 1% PAG can drop insulation from over 10 MΩ to under 1 MΩ.</p></li>
-      <li data-n="3"><b>High voltage: authorised hands only</b><p>Power down per the maker's procedure. No authorised technician in your team? The partner does it.</p></li>
-      <li data-n="4"><b>Record the fit, return the core</b><p>Scan the core label after the job: the fit record and the deposit credit depend on it.</p></li>
-    </ol>
-    <h2>What the €79 bundle adds</h2>
-    <div class="grid2">
-      <div class="box"><b>Check and Kit</b><ul><li>Fit-Check for this VIN, before ordering</li><li>POE oil, measured for this application</li><li>Seals and filter-drier</li><li>Fit record card and core return label</li></ul></div>
-      <div class="box t"><b>Guide and Prove</b><ul><li>Model procedure and a remote expert</li><li>Vetted partner with a POE-only machine: ≈ €240 standard band, quoted before the visit, on the driver's invoice</li><li>No-fault visit ≈ €110; unopened unit returns free</li><li>Fit record linked to the order</li></ul></div>
+<!-- ============ HOME ============ -->
+<section data-v="home" id="home">
+  <div class="hero" id="hero">
+    <p class="kick" style="color:#9fe3dd">Team 31 · BORG Reman Challenge 2026</p>
+    <h1>Keep the electric A/C job: <em>check, kit, guide, prove &amp; return</em> — €79 per job.</h1>
+    <p>Hybrid and EV electric A/C compressors (eAC) are sent to the dealer because the first job feels too risky. FirstFix makes it predictable, ordered as one extra line at the garage's usual parts wholesaler.</p>
+    <div class="row">
+      <button class="btn big" type="button" data-act="tour">&#9654; 60-second guided tour</button>
     </div>
-    <h2>Price for the driver</h2>
-    <p class="lead">Excluding VAT. Partner route, compared with the dealer.</p>
-    <div class="box">
-      <table>
-        <tr><th>FirstFix with partner</th><th style="text-align:right">€</th></tr>
-        <tr><td>Reman unit, driver price (garage buys at €663)</td><td class="n">850.00</td></tr>
-        <tr><td>FirstFix bundle</td><td class="n">79.00</td></tr>
-        <tr><td>Partner visit</td><td class="n">240.00</td></tr>
-        <tr><td>Your labour, 1.5 h × €85</td><td class="n">127.50</td></tr>
-        <tr><td>Refrigerant</td><td class="n">60.00</td></tr>
-        <tr class="tot"><td>Total for the driver</td><td class="n">1,356.50</td></tr>
-        <tr><td class="d">Dealer: new OE €1,690 + 3.5 h × €110 + €60</td><td class="n d">2,135.00</td></tr>
-      </table>
+    <div class="row">
+      <a class="btn o" href="#try">Try Fit-Check</a>
+      <a class="btn o" href="#eac">Job card</a>
     </div>
-    <div class="btns"><button type="button" onclick="location.hash='try'">Try Fit-Check yourself</button><button type="button" class="g" data-say="Demo: the live service would start a remote expert session.">Call an expert</button></div>
-    <div class="msg" role="status"></div>
-  </section>
-
-  <!-- CHECK -->
-  <section data-v="check" hidden>
-    <h2>Fit-Check: the decision before the order</h2>
-    <p class="lead">What the garage entered, and how each rule judged it. Inputs are sample values.</p>
-    <div class="box">
-      <table>
-        <tr><th>Input</th><th>Value</th></tr>
-        <tr><td>VIN</td><td><span class="mono">JTHKD5BH•••••••42</span> (masked)</td></tr>
-        <tr><td>Vehicle</td><td>Lexus CT 200h, 2012, full hybrid</td></tr>
-        <tr><td>Complaint</td><td>No cooling, compressor does not run</td></tr>
-        <tr><td>Fault code</td><td>Compressor motor or inverter fault, persists after clearing</td></tr>
-        <tr><td>Software level</td><td>Current, no update pending</td></tr>
-        <tr><td>Refrigerant charge</td><td>Correct by weight</td></tr>
-        <tr><td>Garage equipment</td><td>A/C machine with shared PAG circuit</td></tr>
-        <tr><td>HV-authorised staff</td><td>None logged</td></tr>
-      </table>
-    </div>
-    <h2>Rules, in order</h2>
-    <div class="box">
-      <table>
-        <tr><th>Rule</th><th>Result</th></tr>
-        <tr><td><b>1 · Reference</b><br><span class="d">VIN gives OE 88370-76020 (DENSO DCP51011). Later years list 88370-76010.</span></td><td><span class="pill ok">PASS</span></td></tr>
-        <tr><td><b>2 · Fault path</b><br><span class="d">The inverter is integrated, so the maker's fault tree for this application decides. It points to the compressor assembly.</span></td><td><span class="pill ok">PASS</span></td></tr>
-        <tr><td><b>3 · Nothing cheaper first</b><br><span class="d">Software current and charge correct: no update or recharge would fix it.</span></td><td><span class="pill ok">PASS</span></td></tr>
-        <tr><td><b>4 · Oil and machine</b><br><span class="d">A shared PAG circuit risks contaminating the POE oil.</span></td><td><span class="pill cd">PARTNER</span></td></tr>
-        <tr><td><b>5 · High voltage</b><br><span class="d">No authorised person logged (NF C 18-550 in France).</span></td><td><span class="pill cd">PARTNER</span></td></tr>
-      </table>
-    </div>
-    <div class="verdict">
-      <div class="big">CONDITIONAL GO<br><span style="font-size:15px">+ partner</span></div>
-      <div style="font-size:15px">Order the unit. The partner confirms the diagnosis with the maker's procedure before fitting. If the compressor is not at fault, the unopened unit returns free and the driver pays ≈ €110.</div>
-    </div>
-    <div class="grid2" style="margin-top:12px">
-      <div class="box"><b>The other outcomes</b><p style="font-size:15px"><span class="pill ok">GO</span> the garage fits it itself · <span class="pill na">REFER</span> a legal, technical or equipment limit · <span class="pill na">NO-GO</span> the compressor is not the cause.</p></div>
-      <div class="box t"><b>How it will be measured</b><p style="font-size:15px">Pilot targets: ≥ 93% of GO and Conditional GO cases confirmed at fitting; ≤ 10% of NO-GO cases later found to need a compressor.</p></div>
-    </div>
-    <div class="btns"><button type="button" data-say="Demo: the live service would book a partner, within 48 h outside summer, with the price band quoted before the visit.">Book a partner</button></div>
-    <div class="msg" role="status"></div>
-  </section>
-
-  <!-- TRY -->
-  <section data-v="try" hidden>
-    <h2>Try Fit-Check yourself</h2>
-    <p class="lead">Change any answer and the decision updates. The six screening steps of our proposal, grouped into five rules and applied to the launch application; the insulation check is done at the car, per the maker. A demo, not a diagnostic tool.</p>
-    <form id="tf" class="box" onsubmit="return false">
-      <fieldset class="q"><legend>1 · Vehicle (from the VIN)</legend>
-        <label><input type="radio" name="veh" value="ct12" checked> Lexus CT 200h, 2012</label>
-        <label><input type="radio" name="veh" value="ct16"> Lexus CT 200h, 2016</label>
-        <label><input type="radio" name="veh" value="oth"> Another hybrid, not yet covered</label>
-      </fieldset>
-      <fieldset class="q"><legend>2 · Fault evidence</legend>
-        <label><input type="radio" name="flt" value="comp" checked> Compressor motor or inverter code, persists after clearing; the maker's fault tree points to the compressor</label>
-        <label><input type="radio" name="flt" value="else"> Code present, but the maker's fault tree points elsewhere (wiring, A/C control unit)</label>
-        <label><input type="radio" name="flt" value="none"> No code, just no cooling</label>
-      </fieldset>
-      <fieldset class="q"><legend>3 · Something cheaper first?</legend>
-        <label><input type="checkbox" name="sw"> A software update is pending</label>
-        <label><input type="checkbox" name="low"> Refrigerant charge is low or leaking</label>
-      </fieldset>
-      <fieldset class="q"><legend>4 · Your workshop</legend>
-        <label><input type="checkbox" name="poe"> A/C machine with a dedicated POE circuit</label>
-        <label><input type="checkbox" name="hv"> HV-authorised technician on the team</label>
-      </fieldset>
-      <button type="button" class="g" id="treset">Reset to the sample case</button>
-    </form>
-    <div class="verdict" id="tv" aria-live="polite"></div>
-    <div class="box" style="margin-top:12px"><table id="trules"></table></div>
-    <div class="grid2" style="margin-top:12px">
-      <div class="box t" id="tnext"></div>
-      <div class="box"><b>Why garages can trust it</b><p style="font-size:15px">Each answer shows the rule behind it. In the pilot, the share of GO and Conditional GO cases confirmed at fitting is measured and shown per application (target ≥ 93%).</p></div>
-    </div>
-  </section>
-
-  <!-- RECORD -->
-  <section data-v="record" hidden>
-    <h2>Fit record</h2>
-    <p class="lead">Filled in at the car by the partner and the garage. It is the proof behind a warranty claim and the data the remanufacturer learns from.</p>
-    <div class="box">
-      <table>
-        <tr><th>Check</th><th>Entry</th><th></th></tr>
-        <tr><td>Diagnosis confirmed with the maker's procedure</td><td>Compressor assembly</td><td class="n"><span class="pill ok">✓</span></td></tr>
-        <tr><td>Old oil inspected</td><td>Dark, no metal particles</td><td class="n"><span class="pill ok">✓</span></td></tr>
-        <tr><td>Circuit cleaned, filter-drier replaced</td><td>Kit part used</td><td class="n"><span class="pill ok">✓</span></td></tr>
-        <tr><td>Oil</td><td>POE, dose to the maker's value</td><td class="n"><span class="pill ok">✓</span></td></tr>
-        <tr><td>Vacuum and leak test</td><td>Held, no leak</td><td class="n"><span class="pill ok">✓</span></td></tr>
-        <tr><td>Charge</td><td>By weight, per the bonnet label</td><td class="n"><span class="pill ok">✓</span></td></tr>
-        <tr><td>Insulation resistance after fit</td><td>Within the maker's limit</td><td class="n"><span class="pill ok">✓</span></td></tr>
-        <tr><td>Performance test, codes after test drive</td><td>Cooling OK, no codes</td><td class="n"><span class="pill ok">✓</span></td></tr>
-      </table>
-      <div class="photos" aria-label="Photo slots"><div>Photo: old unit and label</div><div>Photo: old oil sample</div><div>Photo: new unit fitted</div></div>
-    </div>
-    <div class="grid2" style="margin-top:12px">
-      <div class="box"><b>Who did what</b><p style="font-size:15px">Partner (HV-authorised, POE-only machine): power-down, refrigerant work, fit, insulation test. Garage: access, parts, test drive, invoice.</p></div>
-      <div class="box t"><b>What it produces</b><p style="font-size:15px">A one-page summary for the driver · the warranty record · the core label, printed and linked to this job.</p></div>
-    </div>
-    <h2>Traceability</h2>
-    <div class="chain"><span>Fit-Check ID</span><em>→</em><span>Order</span><em>→</em><span>Fit record</span><em>→</em><span>Core label</span><em>→</em><span>Grading</span></div>
-    <p class="lead" style="margin-top:8px">One ID, <span class="mono">FF-26-0412-7731</span>, links every step, so a claim or a returned core can be traced to how the unit was fitted.</p>
-    <div class="btns"><button type="button" data-say="Demo: the live service would send the summary to the driver and store the warranty record.">Send summary to driver</button></div>
-    <div class="msg" role="status"></div>
-  </section>
-
-  <!-- CORE -->
-  <section data-v="core" hidden>
-    <h2>Where this core is</h2>
-    <p class="lead">The old unit from the same job, on its way back to the remanufacturer.</p>
-    <div class="box">
-      <table>
-        <tr><th>Stage</th><th>Date</th><th></th></tr>
-        <tr><td>Removed, packed in the new unit's box</td><td>12 Apr 2026</td><td class="n"><span class="pill ok">done</span></td></tr>
-        <tr><td>Pickup on the next wholesaler run</td><td>booked</td><td class="n"><span class="pill cd">now</span></td></tr>
-        <tr><td>Received by the remanufacturer</td><td>—</td><td class="n"><span class="pill na">next</span></td></tr>
-        <tr><td>Graded, deposit credited (target 10 days)</td><td>—</td><td class="n"><span class="pill na">next</span></td></tr>
-      </table>
-    </div>
-    <h2>Before the driver collects it</h2>
-    <ol class="steps">
-      <li data-n="1"><b>Keep it sealed in the original box</b><p>High-voltage part with oil inside: do not open or dismantle it. Caps on all ports.</p></li>
-      <li data-n="2"><b>The same QR label stays on the box</b><p>It links the core to the fit record, so it can be graded quickly and its failure analysed.</p></li>
-      <li data-n="3"><b>Hand it to the wholesaler driver</b><p>No separate courier and no extra form.</p></li>
-    </ol>
-    <div class="grid2" style="margin-top:12px">
-      <div class="box t"><b>Why the core matters</b><p style="font-size:15px">A complete, traced core can be remanufactured again. Linked to the fit record, it shows why units fail, which improves the next one.</p></div>
-      <div class="box a"><b>Deposit €180</b><p style="font-size:15px">Credited once the core is graded complete. Missing or opened parts reduce the refund; the result appears here.</p></div>
-    </div>
-    <div class="btns"><button type="button" data-say="Demo: the live service would confirm pickup on the next wholesaler delivery run.">Confirm pickup</button></div>
-    <div class="msg" role="status"></div>
-  </section>
-
-  <div class="foot">
-    <b>Demo only.</b> Vehicle, VIN, dates, test entries and prices are sample values from Team 31's proposal, not live data. This page is not repair instructions: always follow the vehicle maker's procedure and local high-voltage rules. Prices exclude VAT. The PDF proposal covers the field check, the Fit-Check rules, the pilot targets and the launch materials.
   </div>
-</main>
-<script>
-{
-  const views=[
-    {id:'eac',tab:'Part label',stage:0,head:'Box label · reman electric A/C compressor',title:'OE 88370-76020',sub:'Cross-ref. DENSO DCP51011 · Lexus CT 200h, listed for 2011–13',stamp:'CONDITIONAL GO',small:'partner needed',a:true,
-     facts:[['Sample vehicle','2012 Lexus CT 200h'],['Fit-Check ID','FF-26-0412-7731'],['Garage price, bundle','€742'],['Core deposit','€180, refunded']]},
-    {id:'check',tab:'Fit-Check result',stage:0,head:'Fit-Check · decision before ordering',title:'FF-26-0412-7731',sub:'Lexus CT 200h 2012 · OE 88370-76020',stamp:'CONDITIONAL GO',small:'partner confirms',a:true,
-     facts:[['Rules passed','3 of 5'],['Partner needed for','oil, high voltage'],['If not at fault','unit back free'],['Driver pays then','≈ €110']]},
-    {id:'try',tab:'Try it yourself',stage:0,head:'Fit-Check simulator · demo rules',title:'Try it yourself',sub:'Five rules, applied live to your answers',stamp:'—',small:'',a:true,
-     facts:[['Rules','5, in order'],['Possible outcomes','4'],['Time','≈ 30 seconds'],['Cost to the garage','free']]},
-    {id:'record',tab:'Fit record',stage:3,head:'Fit record · proof of the job',title:'Fitted 12 Apr 2026',sub:'FF-26-0412-7731 · partner visit, 1.5 h garage labour',stamp:'RECORD COMPLETE',small:'8 of 8 checks',a:false,
-     facts:[['Checks','8 of 8'],['Photos','3'],['Driver summary','ready'],['Warranty record','linked']]},
-    {id:'core',tab:'Core return',stage:4,head:'Core return label',title:'FF-26-0412-7731',sub:'Used eAC from 2012 Lexus CT 200h · OE 88370-76020',stamp:'PICKUP BOOKED',small:'next wholesaler run',a:false,
-     facts:[['Removed','12 Apr 2026'],['Fit record','complete'],['Deposit','€180, to be credited'],['Return route','via wholesaler']]}
-  ];
-  const stages=['Check','Order','Fit','Prove','Return'];
-  const label=document.getElementById('label'),track=document.getElementById('track'),tabs=document.getElementById('tabs');
-  const pick=()=>{const h=location.hash.slice(1).toLowerCase();return views.find(v=>h.startsWith(v.id))||views[0];};
-  const render=()=>{
-    const v=pick();
-    label.innerHTML=`<div class="lhead"><span>${v.head}</span><span class="mono">FirstFix</span></div><div class="lbody"><div><h1>${v.title}</h1><div class="sub">${v.sub}</div></div><div id="stamp" class="stamp${v.a?' a':''}">${v.stamp}<small>${v.small}</small></div><div class="facts">${v.facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}</div></div>`;
-    track.innerHTML=stages.map((s,i)=>`<a class="${i<v.stage?'done':i===v.stage?'now':''}"><i></i>${s}</a>`).join('');
-    tabs.innerHTML=views.map(x=>`<a href="#${x.id}"${x.id===v.id?' aria-current="page"':''}>${x.tab}</a>`).join('');
-    document.querySelectorAll('section[data-v]').forEach(s=>{s.hidden=s.dataset.v!==v.id;});
-    document.querySelectorAll('.msg').forEach(m=>{m.textContent='';});
-  };
-  window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
-  document.addEventListener('click',e=>{const b=e.target.closest('button[data-say]');if(!b)return;b.closest('section').querySelector('.msg').textContent=b.dataset.say;});
-  render();
 
-  const tf=document.getElementById('tf');
-  const ev=()=>{
-    const f=new FormData(tf),veh=f.get('veh'),flt=f.get('flt'),sw=f.has('sw'),low=f.has('low'),poe=f.has('poe'),hv=f.has('hv');
-    const ref=veh==='ct12'?'OE 88370-76020 (DENSO DCP51011)':veh==='ct16'?'OE 88370-76010 (later model years)':'—';
-    const R=[];let out='GO',why='',stop=false;
-    if(veh==='oth'){R.push(['1 · Reference','Not one of the 2–3 verified launch applications.','st','REFER']);out='REFER';why='Not yet a verified application: we refer you to a specialist rather than guess.';stop=true;}
-    else R.push(['1 · Reference','VIN gives '+ref+'.','ok','PASS']);
-    if(!stop){
-      if(flt==='comp')R.push(['2 · Fault path','The maker\'s fault tree points to the compressor assembly (inverter integrated).','ok','PASS']);
-      else{R.push(['2 · Fault path',flt==='else'?'The maker\'s tree points elsewhere: the compressor is not the cause.':'No code: the cause is not yet known.','st','STOP']);out='NO-GO';why=flt==='else'?'Follow the maker\'s fault tree for wiring or the A/C control unit; do not order a compressor.':'Diagnose first. A €39 remote expert session can help.';stop=true;}
-    }
-    if(!stop){
-      if(sw||low){R.push(['3 · Nothing cheaper first',(sw?'Software update pending. ':'')+(low?'Charge low or leaking.':''),'st','STOP']);out='NO-GO';why=(sw?'Install the update':'Find and fix the leak, recharge')+', then run Fit-Check again.';stop=true;}
-      else R.push(['3 · Nothing cheaper first','Software current, charge correct.','ok','PASS']);
-    }
-    if(!stop){
-      R.push(['4 · Oil and machine',poe?'Dedicated POE circuit: no contamination risk.':'Shared PAG circuit risks contaminating the POE oil.',poe?'ok':'cd',poe?'PASS':'PARTNER']);
-      R.push(['5 · High voltage',hv?'HV-authorised technician logged.':'No authorised person logged (NF C 18-550 in France).',hv?'ok':'cd',hv?'PASS':'PARTNER']);
-      if(!poe||!hv){out='CONDITIONAL GO';why='Order the unit; a partner '+(!poe&&!hv?'with a POE-only machine and HV authorisation':!poe?'with a POE-only machine':'with HV authorisation')+' confirms the fault and does that part of the job. Price band quoted before the visit.';}
-      else why='Order the bundle and fit it yourself, with the kit, the model procedure and the fit record.';
-    }
-    const cls=out==='GO'||out==='CONDITIONAL GO'?(out==='GO'?'go':''):out==='REFER'?'rf':'no';
-    const tv=document.getElementById('tv');tv.className='verdict '+cls;
-    tv.innerHTML=`<div class="big">${out}${out==='CONDITIONAL GO'?'<br><span style="font-size:15px">+ partner</span>':''}</div><div style="font-size:15px">${why}</div>`;
-    document.getElementById('trules').innerHTML='<tr><th>Rule</th><th>Result</th></tr>'+R.map(r=>`<tr><td><b>${r[0]}</b><br><span class="d">${r[1]}</span></td><td><span class="pill ${r[2]}">${r[3]}</span></td></tr>`).join('')+(stop&&R.length<5?`<tr><td colspan="2" class="d">Later rules not reached: Fit-Check stops at the first failed rule.</td></tr>`:'');
-    const nx={'GO':'<b>Next</b><p style="font-size:15px">Bundle €742 to the garage (unit €663 + €79), next-day delivery from the usual wholesaler.</p>','CONDITIONAL GO':'<b>Next</b><p style="font-size:15px">Bundle €742 + partner visit, ≈ €240 standard band on the driver\'s invoice. Not at fault: the unopened unit returns free; the driver pays ≈ €110.</p>','NO-GO':'<b>Next</b><p style="font-size:15px">No order, nothing to return. The garage avoids a wrong €663 part and a comeback.</p>','REFER':'<b>Next</b><p style="font-size:15px">A correct referral is a success: logged, with the reason, so the application can be added later.</p>'};
-    document.getElementById('tnext').innerHTML=nx[out];
-    const st=document.getElementById('stamp');if(st&&pick().id==='try'){st.className='stamp'+(out==='GO'?'':' a');st.innerHTML=out+'<small>'+(out==='CONDITIONAL GO'?'partner needed':out==='GO'?'fit it yourself':out==='NO-GO'?'do not order':'specialist')+'</small>';}
-  };
-  tf.addEventListener('change',ev);
-  document.getElementById('treset').addEventListener('click',()=>{tf.reset();ev();});
-  window.addEventListener('hashchange',ev);
-  ev();
+  <h2>How it works</h2>
+  <div class="flow">
+    <a href="#try"><i>1</i>Check<span>free, before ordering</span></a>
+    <a href="#eac"><i>2</i>Kit<span>right oil, seals, drier</span></a>
+    <a href="#eac"><i>3</i>Guide<span>procedure, expert, HV partner</span></a>
+    <a href="#eac"><i>4</i>Prove &amp; Return<span>fit record, QR core</span></a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>€79</b><span>per job, paid by the garage via its wholesaler</span></div>
+    <div class="kpi"><b>≈ €1,278</b><span>driver price with a partner vs ≈ €2,135 at the dealer (excl. VAT)</span></div>
+    <div class="kpi"><b>≈ €173</b><span>left for the garage on a job it would have referred</span></div>
+    <div class="kpi"><b>≥ 85%</b><span>cores back within 30 days (pilot target)</span></div>
+  </div>
+
+  <div class="card g" style="margin-top:12px">
+    <h3>Who we are</h3>
+    <p class="d" style="margin:0">FirstFix is our own service company for independent workshops in Europe, sold through parts wholesalers. It works with any remanufacturer that sells through wholesalers; BORG is our proposed launch partner.</p>
+  </div>
+  <div class="card a">
+    <h3>Stated plainly</h3>
+    <p class="d" style="margin:0">The technical pain is documented. Demand is not yet proven: in 8 field conversations (Dec 2026), 2 of 5 garages said they would pay €79, with conditions; none has paid yet. A €10k concierge test with real orders comes first.</p>
+  </div>
+  <div class="row"><a class="btn o" href="#why">Who pays and why it is worth it &rarr;</a></div>
+</section>
+
+<!-- ============ FIT-CHECK (#try) ============ -->
+<section data-v="try" id="try" hidden>
+  <p class="kick">Step 1 · Check · free, before ordering</p>
+  <h1>Fit-Check</h1>
+  <p class="lead">Six quick questions before anyone orders a part. Result: <b>GO</b>, <b>CONDITIONAL GO</b> (a partner assists), <b>NO-GO</b> or <b>REFER</b>, always with the rule behind it.</p>
+  <div class="small" style="font-weight:700;margin-bottom:4px">Load an example case:</div>
+  <div class="chips" id="presets" role="group" aria-label="Example cases"></div>
+  <div class="small" style="font-weight:700;margin-top:6px">Or tap a question number to change that answer:</div>
+  <div class="prog" id="prog" aria-label="Questions"></div>
+  <div id="fcQ"></div>
+  <div id="fcR"></div>
+</section>
+
+<!-- ============ PRICE / MARGIN GUARD ============ -->
+<section data-v="price" id="price" hidden>
+  <p class="kick">Before you quote the driver</p>
+  <h1>Margin Guard</h1>
+  <p class="lead">Enter your quote. It checks that the driver saves against the dealer and that your garage keeps a fair margin, then writes a plain explanation for the driver. Pre-filled with the example from our proposal (excl. VAT); change any value.</p>
+  <div class="seg" role="group" aria-label="Who does the HV and A/C steps">
+    <button type="button" data-route="partner">With HV partner</button>
+    <button type="button" data-route="own">Own HV-qualified team</button>
+  </div>
+  <div class="card">
+    <div class="fields" id="pf">
+      <div><label for="p_sell">Reman unit, price to driver €</label><input id="p_sell" type="number" inputmode="decimal" min="0" step="1"></div>
+      <div><label for="p_buy">Your purchase price €</label><input id="p_buy" type="number" inputmode="decimal" min="0" step="1"></div>
+      <div><label for="p_hrs">Your labour, hours</label><input id="p_hrs" type="number" inputmode="decimal" min="0" step="0.5"></div>
+      <div><label for="p_rate">Your labour rate €/h</label><input id="p_rate" type="number" inputmode="decimal" min="0" step="1"></div>
+      <div id="p_partner_w"><label for="p_partner">Partner visit, quoted €</label><input id="p_partner" type="number" inputmode="decimal" min="0" step="1"></div>
+      <div><label for="p_refr">Refrigerant €</label><input id="p_refr" type="number" inputmode="decimal" min="0" step="1"></div>
+      <div style="grid-column:1/-1"><label for="p_target">Your minimum per job € <span style="font-weight:500">(your own target; example value)</span></label><input id="p_target" type="number" inputmode="decimal" min="0" step="5"></div>
+    </div>
+    <p class="small" style="margin:8px 0 0">Assumed in the proposal: technician cost €35/h, consumables ≈ €10.50. Flushing is excluded.</p>
+  </div>
+  <div id="pOut"></div>
+</section>
+
+<!-- ============ JOB CARD (#eac) ============ -->
+<section data-v="eac" id="eac" hidden>
+  <p class="kick">Box insert QR · reman electric A/C compressor</p>
+  <h1>eAC job card</h1>
+  <div class="card g" style="padding:10px 14px">
+    <table><tr><td style="width:38%" class="d">Fit-Check ID</td><td class="mono" data-fid></td></tr>
+    <tr><td class="d">Vehicle</td><td>Lexus CT 200h, 2012 <span class="tag">example</span></td></tr>
+    <tr><td class="d">Unit</td><td>OE 88370-76020 (DENSO DCP51011) <span class="tag">example</span></td></tr></table>
+  </div>
+  <h2 style="margin-top:14px">Four rules before you open the box</h2>
+  <div class="rules4">
+    <div><b>1 · Fit-Check first</b>A free return of an unopened unit needs the Fit-Check ID.</div>
+    <div><b>2 · The right oil</b>The oil the vehicle maker specifies (POE/PVE for electric compressors; never mix with PAG).</div>
+    <div><b>3 · HV: qualified hands only</b>Not HV-qualified? A vetted partner does the HV steps.</div>
+    <div><b>4 · Record &amp; return</b>Tick each step, then send the core back with its QR label.</div>
+  </div>
+
+  <h2 id="gateH">Safety gate: who does the high-voltage steps?</h2>
+  <div class="card" id="gate">
+    <div class="seg" role="group" aria-label="HV qualification">
+      <button type="button" data-who="self">HV-qualified + F-gas certified</button>
+      <button type="button" data-who="partner">Not qualified &rarr; partner</button>
+    </div>
+    <div id="gateMsg" class="d"></div>
+  </div>
+
+  <div id="jobStop"></div>
+  <h2>Steps <span class="small" id="jobCount"></span></h2>
+  <div class="bar" aria-hidden="true"><i id="jobBar"></i></div>
+  <div id="steps"></div>
+  <div class="row">
+    <button type="button" class="o" data-act="expert">Stuck? Remote expert</button>
+    <button type="button" class="o" data-act="fillJob">Tick all (demo)</button>
+  </div>
+  <div id="record"></div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section data-v="why" id="why" hidden>
+  <p class="kick">For the business judges</p>
+  <h1>Who pays, and why it is worth it</h1>
+  <div class="card">
+    <ol style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:15.5px">
+      <li><b>The garage pays €79 per job</b>, as one extra line at its usual wholesaler. The part-only price is unchanged; Fit-Check is free.</li>
+      <li><b>The garage keeps ≈ €173</b> on a job it would otherwise refer; the driver pays ≈ €1,278 instead of ≈ €2,135 at the dealer (≈ 40% less, excl. VAT) and €140–200 less than a new part at the same garage.</li>
+      <li><b>≈ €57.5 per bundle stays with FirstFix:</b> €20 from the €79 (after the wholesaler's €24 and the ≈ €35 kit) + a €25 remanufacturer fee per fit record and returned core (proposed) + €7.5 partner booking fees + €5 expert sessions.</li>
+      <li><b>The remanufacturer gains ≈ €60 per bundle</b>: new sales from jobs that were lost, fewer claims, and every core identified by QR and fit record.</li>
+      <li><b>Small, staged risk:</b> €10k concierge test first, then a €150k pilot against control branches; proven or stopped for ≈ €160–190k. Break-even ≈ 8,400 bundles a year vs ≈ 10,000 in Europe by 2030.</li>
+    </ol>
+  </div>
+  <div class="card g">
+    <table>
+      <tr><th>Per bundle, to FirstFix</th><th style="text-align:right">€</th></tr>
+      <tr><td>Garage: €79 − wholesaler €24 − kit ≈ €35</td><td class="n">20</td></tr>
+      <tr><td>Remanufacturer fee (proposed)</td><td class="n">25</td></tr>
+      <tr><td>Partner booking fee €15, on ≈ half of jobs</td><td class="n">7.5</td></tr>
+      <tr><td>Expert sessions (€39, only if solved), average</td><td class="n">5</td></tr>
+      <tr class="tot"><td>Kept by FirstFix</td><td class="n">57.5</td></tr>
+    </table>
+  </div>
+  <p class="small">Figures are Team 31 planning estimates from the proposal (broad, not a financial plan). Cost ≈ €0.48m a year at full scale, deliberately high.</p>
+  <div class="row"><a class="btn" href="#try">Try Fit-Check</a><button type="button" class="o" data-act="tour">Replay the tour</button></div>
+</section>
+
+<footer class="foot">
+  <b>Concept demo — rules are illustrative, not a diagnostic tool; follow the vehicle maker's procedure.</b><br>
+  Vehicle, IDs, times and values marked “example” or “demo” are illustrative, taken from Team 31's proposal; prices exclude VAT. High-voltage work only by HV-qualified staff. Nothing here is sent anywhere: progress is kept only in this browser.
+  <div class="row" style="max-width:260px"><button type="button" class="o" data-act="reset">Reset demo</button></div>
+</footer>
+</main>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#try" data-nav="try"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Fit-Check</a>
+  <a href="#price" data-nav="price"><svg viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5"/><path d="M4 10h9M4 14h9"/></svg>Price</a>
+  <a href="#eac" data-nav="eac"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Job card</a>
+  <a href="#why" data-nav="why"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Who pays</a>
+</nav>
+
+<div class="tour" id="tour" hidden role="dialog" aria-label="Guided tour"><div class="in">
+  <div class="top"><span id="tourN"></span><button type="button" data-act="tourEnd">Close &times;</button></div>
+  <div class="dots" id="tourDots"></div>
+  <h3 id="tourH"></h3>
+  <p id="tourP"></p>
+  <div class="row"><button type="button" class="o" data-act="tourBack">Back</button><button type="button" data-act="tourNext" id="tourNext">Next</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='firstfix-demo-v2';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=(n,dec)=>'€'+(+n).toLocaleString('en-GB',{minimumFractionDigits:dec?2:0,maximumFractionDigits:dec?2:0});
+const eurx=n=>eur(n,Math.round(n)!==n);
+const hhmm=iso=>{const d=new Date(iso);return d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});};
+
+/* ---------- state ---------- */
+const PDEF={route:'partner',sell:850,buy:663,hrs:1.5,rate:85,partner:240,refr:60,target:150};
+const SAMPLE={veh:'ct12',flt:'comp',shop:'nohv',sw:'ok',ins:'todo',oil:'ok'};
+const fresh=()=>({id:'FF-DEMO-'+String(1000+Math.floor(Math.random()*9000)),fc:{a:{...SAMPLE},q:6,conf:'yes',preset:'sample',route:''},price:{...PDEF},job:{who:'',ticks:{},oilc:'',ins:{v:'',u:'',i:''},stop:'',core:'fault'},informed:''});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh();}catch(e){S=fresh();}
+if(!S.fc||!S.price||!S.job)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+
+let toastT;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},3600);};
+
+/* ---------- views / routing ---------- */
+const VIEWS=['home','try','price','eac','why'];
+const ALIAS={check:'try',fitcheck:'try',record:'eac',core:'eac',job:'eac',tour:'home'};
+const viewOf=()=>{const h=location.hash.slice(1).toLowerCase().split(/[?&]/)[0];if(VIEWS.includes(h))return h;if(ALIAS[h])return ALIAS[h];return 'home';};
+let cur='';
+function show(v){
+  cur=v;
+  $$('section[data-v]').forEach(s=>{s.hidden=s.dataset.v!==v;});
+  $$('.nav a').forEach(a=>{if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(v==='try')renderFC();
+  if(v==='price')renderPrice(true);
+  if(v==='eac')renderJob();
+  document.title='FirstFix eAC · '+({home:'concept demo',try:'Fit-Check',price:'Margin Guard',eac:'job card',why:'who pays'})[v];
 }
+window.addEventListener('hashchange',()=>{show(viewOf());window.scrollTo(0,0);});
+
+/* ---------- FIT-CHECK ---------- */
+const Q=[
+ {k:'veh',t:'1 · Vehicle (from the VIN)',h:'The VIN gives the exact reference, oil and procedure.',o:[
+   ['ct12','Lexus CT 200h, 2012','Toyota-group full hybrid · example launch application'],
+   ['ct16','Lexus CT 200h, 2016','Later years list another reference'],
+   ['oth','Another hybrid or EV, not yet covered','']]},
+ {k:'flt',t:'2 · Fault evidence',h:'Compressor codes can come from software, wiring, interlock, sensors or low charge.',o:[
+   ['comp','Code persists after clearing; the maker\'s fault tree points to the compressor',''],
+   ['else','Code present, but the maker\'s fault tree points elsewhere','e.g. wiring or the A/C control unit'],
+   ['none','We cannot read a hybrid A/C code: just no cooling','']]},
+ {k:'shop',t:'3 · Your workshop',h:'HV work needs qualified staff (France: NF C 18-550). The A/C machine must meet the maker\'s oil rule.',o:[
+   ['full','HV-qualified technician + A/C machine that meets the maker\'s oil rule',''],
+   ['pag','HV-qualified technician, but our A/C machine also runs PAG oil','risk of mixing oils'],
+   ['nohv','No HV-qualified technician','']]},
+ {k:'sw',t:'4 · Software',h:'A pending update can cause the same code.',o:[
+   ['ok','Up to date, no known update pending',''],
+   ['upd','A known software update is pending','']]},
+ {k:'ins',t:'5 · Insulation and isolation',h:'Measured per the maker\'s procedure: value from the maker, no universal threshold.',o:[
+   ['todo','Not measured yet',''],
+   ['ok','Measured by our HV-qualified technician: no fault outside the compressor',''],
+   ['out','Measured: isolation fault outside the compressor','']]},
+ {k:'oil',t:'6 · Charge and contamination',h:'Old oil is checked again when the unit comes out.',o:[
+   ['ok','Charge correct, no contamination signs',''],
+   ['low','Charge low or leaking',''],
+   ['dark','Dark or burnt oil, or PAG suspected in the circuit',''],
+   ['metal','Metal particles in the oil','']]}
+];
+const PRESETS=[
+ ['sample','Sample: no HV staff',{...SAMPLE}],
+ ['equipped','Equipped garage',{veh:'ct12',flt:'comp',shop:'full',sw:'ok',ins:'ok',oil:'ok'}],
+ ['wrong','Wrong diagnosis',{veh:'ct12',flt:'else',shop:'nohv',sw:'ok',ins:'todo',oil:'ok'}],
+ ['refer','Model not covered',{veh:'oth',flt:'comp',shop:'nohv',sw:'ok',ins:'todo',oil:'ok'}]
+];
+
+function evaluate(a){
+  const R=[];let out='GO',why='',stopAt=0;const C={};
+  const halt=(o,w,i)=>{out=o;why=w;stopAt=i;};
+  const ref=a.veh==='ct12'?'OE 88370-76020 (DENSO DCP51011)':'a later reference (e.g. OE 88370-76010)';
+  if(a.veh==='oth'){R.push(['1 · Reference','Not one of the 2–3 verified launch applications.','st','REFER']);halt('REFER','Not a verified application yet: Fit-Check refers you to a specialist rather than guess. Logged with the reason, so the application can be added later.',1);}
+  else R.push(['1 · Reference','VIN gives '+ref+'; oil and procedure follow from it.','ok','PASS']);
+  if(!stopAt){
+    if(a.flt==='comp')R.push(['2 · Fault path','The maker\'s fault tree points to the compressor assembly (inverter integrated on this model).','ok','PASS']);
+    else if(a.flt==='none'){R.push(['2 · Fault path','No readable code: cause unknown. The partner reads the codes and confirms per the maker before anything is ordered.','cd','PARTNER']);C.diag=1;}
+    else{R.push(['2 · Fault path','The maker\'s fault tree points elsewhere: the compressor is not the cause.','st','STOP']);halt('NO-GO','Do not order a compressor. Follow the maker\'s fault tree for the wiring or the A/C control unit, or refer that repair. You avoid a wrong €663 part and a comeback.',2);}
+  }
+  if(!stopAt){
+    R.push(['3 · Workshop',a.shop==='full'?'HV-qualified technician and a machine that meets the maker\'s oil rule.':a.shop==='pag'?'Machine also runs PAG: risk of contaminating the oil the maker specifies. A partner does the A/C steps.':'No HV-qualified person: a vetted partner does the HV and A/C steps.',a.shop==='full'?'ok':'cd',a.shop==='full'?'PASS':'PARTNER']);
+    if(a.shop==='pag')C.poe=1;if(a.shop==='nohv')C.hv=1;
+    if(a.sw==='upd'){R.push(['4 · Software','A known update is pending.','st','STOP']);halt('NO-GO','Install the update first, then run Fit-Check again. Nothing ordered, nothing to return.',4);}
+    else R.push(['4 · Software','Current, no update pending.','ok','PASS']);
+  }
+  if(!stopAt){
+    const ins=a.shop==='nohv'?'todo':a.ins;
+    if(ins==='out'){R.push(['5 · Insulation and isolation','Fault outside the compressor: not a compressor job.','st','STOP']);halt('REFER','Isolation fault elsewhere in the HV system: the dealer or an HV specialist takes it. Logged with the reason.',5);}
+    else if(ins==='ok')R.push(['5 · Insulation and isolation','Measured per the maker\'s procedure; value and test voltage recorded.','ok','PASS']);
+    else{R.push(['5 · Insulation and isolation',C.hv?'Not measured yet: the partner measures per the maker before the caps come off.':'Not measured yet: your HV-qualified technician measures per the maker first.','cd',C.hv?'PARTNER':'TO DO']);C.ins=C.hv?'partner':'own';}
+  }
+  if(!stopAt){
+    if(a.oil==='low'){R.push(['6 · Charge and contamination','Charge low or leaking.','st','STOP']);halt('NO-GO','Find and fix the leak, recharge, then run Fit-Check again.',6);}
+    else if(a.oil==='metal'){R.push(['6 · Charge and contamination','Metal particles: internal failure; circuit parts beyond the kit may be affected.','st','STOP']);halt('REFER','The maker\'s procedure decides which circuit parts must be flushed or replaced, beyond the kit: an A/C specialist or the dealer quotes it.',6);}
+    else if(a.oil==='dark'){R.push(['6 · Charge and contamination','Dark oil or PAG: contaminated circuit, flush per the maker.','cd','FLUSH']);C.flush=1;}
+    else R.push(['6 · Charge and contamination','Charge correct, no contamination signs. Old oil is checked again at removal.','ok','PASS']);
+  }
+  const partner=!!(C.diag||C.poe||C.hv);
+  let sub='';
+  if(!stopAt){
+    if(partner||C.ins){
+      out='CONDITIONAL GO';
+      if(C.diag){sub='Partner diagnoses first';why='Do not order yet. Book the partner\'s confirmation visit (≈ €110 on the driver\'s invoice). Confirmed → order the bundle on this Fit-Check ID. Not the compressor → nothing ordered, nothing to return.';}
+      else if(partner){sub='+ partner';why='Order the bundle. A vetted partner '+(C.hv?'(HV-qualified, with a machine that meets the oil rule)':'with a machine that meets the oil rule')+' confirms the fault per the maker before the caps come off'+(C.flush?', flushes the circuit per the maker':'')+' and fits the unit. Price band quoted before the visit.';}
+      else{sub='Insulation test first';why='Order the bundle. Your HV-qualified technician measures insulation per the maker\'s procedure first'+(C.flush?', then flush per the maker':'')+'.';}
+    }else{sub=C.flush?'+ flush per the maker':'Fit it yourself';why='Order the bundle and fit it yourself with the kit, the model procedure and the fit record.'+(C.flush?' Flush per the maker first.':'');}
+  }else sub=out==='NO-GO'?'Do not order':'Specialist';
+  return {R,out,why,sub,stopAt,C,partner};
+}
+function fillRest(a){const b={...a};Q.forEach(q=>{if(!b[q.k])b[q.k]=q.o[0][0];});return b;}
+
+function renderFC(){
+  const a=S.fc.a, ev=evaluate(fillRest(a)), stop=ev.stopAt;
+  let q=S.fc.q;if(q>6)q=6;
+  $('#presets').innerHTML=PRESETS.map(p=>`<button type="button" data-preset="${p[0]}" aria-pressed="${S.fc.preset===p[0]}">${p[1]}</button>`).join('');
+  $('#prog').innerHTML=Q.map((x,i)=>{const skip=stop&&i+1>stop;const cls=i===q?'now':skip?'skip':a[x.k]?'done':'';return `<button type="button" data-q="${i}" class="${cls}" aria-label="Question ${i+1}${skip?', not needed':''}">${i+1}</button>`;}).join('');
+  if(q<6){
+    const x=Q[q];
+    const opts=x.o.map(o=>{const dis=x.k==='ins'&&o[0]!=='todo'&&a.shop==='nohv';return `<button type="button" class="opt" data-ans="${x.k}:${o[0]}" aria-pressed="${a[x.k]===o[0]}"${dis?' disabled':''}><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}${dis?'<small>Needs an HV-qualified person: the partner measures.</small>':''}</span></button>`;}).join('');
+    $('#fcQ').innerHTML=`<div class="card q"><div class="small" style="font-weight:700">Question ${q+1} of 6</div><h3>${x.t}</h3><p class="d" style="margin:0">${x.h}</p>${opts}<div class="row">${q>0?'<button type="button" class="o" data-q="'+(q-1)+'">Back</button>':''}${a[x.k]?'<button type="button" data-q="'+(q+1)+'">Next</button>':''}</div></div>`;
+    $('#fcR').innerHTML='';
+    return;
+  }
+  $('#fcQ').innerHTML='';
+  const cls={GO:'go','CONDITIONAL GO':'','NO-GO':'no',REFER:'rf'}[ev.out];
+  const rules=ev.R.map(r=>`<li><div><b>${r[0]}</b><span class="d">${r[1]}</span></div><div><span class="pill ${r[2]}">${r[3]}</span></div></li>`).join('')+(stop&&stop<6?`<li><div class="d">Later steps not needed: Fit-Check stops at the first failed step.</div><div></div></li>`:'');
+  const rec=ev.out==='GO'?'both':ev.out==='CONDITIONAL GO'?'ff':'stop';
+  const routes=`<h2 id="routesH">Three routes</h2>
+  <div class="routes" id="routes">
+   <div class="route ${rec==='both'?'':rec==='ff'?'dim':'dim'}"><h3>Standard <span>+€0</span></h3><ul><li>Reman unit only, as today: oil, seals, instructions, 2-year warranty</li><li>You find procedure, equipment and any helper yourself, after ordering</li><li>No check-linked free return, no fit record</li></ul>${rec==='both'?'<p class="small" style="margin:6px 0 0">Fine if you already do eAC jobs with the right equipment.</p>':ev.out==='CONDITIONAL GO'?'<p class="small" style="margin:6px 0 0;color:var(--red);font-weight:700">Not advised here: your workshop lacks a step this job needs.</p>':''}</div>
+   <div class="route ${rec==='both'||rec==='ff'?'rec':'dim'}"><h3>FirstFix bundle <span>+€79</span></h3><ul><li><b>Check:</b> this Fit-Check ID unlocks the order and the free return of an unopened unit if the GO was wrong</li><li><b>Kit</b> (our cost ≈ €35): the oil the vehicle maker specifies (POE/PVE for electric compressors; never mix), seals, filter-drier, “No PAG” caps</li><li><b>Guide:</b> model procedure, remote expert (€39 only if solved), vetted HV partner booked with the order: ≈ €240 standard band, quoted first, on the driver's invoice</li><li><b>Prove &amp; Return:</b> fit record + QR core label, core back with the next delivery</li></ul></div>
+   <div class="route ${rec==='stop'?'rec':'dim'}"><h3>Stop or Refer <span>+€0</span></h3><ul><li>No part ordered, nothing to return</li><li>NO-GO: fix the real cause first · REFER: a vetted specialist or the dealer, logged with the reason</li><li>A correct referral counts as a success</li></ul></div>
+  </div>`;
+  let conf='';
+  if(ev.out==='CONDITIONAL GO'&&(ev.partner)){
+    const no=S.fc.conf==='no';
+    conf=`<h2 id="confH">What if it is a wrong diagnosis?</h2>
+    <div class="card" id="conf"><p class="d">The partner confirms the fault per the maker's procedure <b>before the caps come off</b>. Choose what the partner finds:</p>
+    <div class="seg" role="group" aria-label="Partner finding"><button type="button" data-conf="yes" aria-pressed="${!no}">Compressor confirmed</button><button type="button" data-conf="no" aria-pressed="${no}">Another cause found</button></div>
+    ${no?`<div class="verdict no" style="margin-bottom:0"><div class="big">No replacement fitted</div><ul class="tight" style="font-size:14.5px"><li>${ev.C.diag?'Nothing was ordered, so nothing goes back':'The unopened unit goes back free, on the Fit-Check ID'}</li><li>Driver pays only the confirmation visit: ≈ €110 (€70 confirmation + €40 travel)</li><li>Garage: no wrong part, no comeback; the finding is logged so the rule can be reviewed</li></ul></div>`
+    :`<div class="verdict go" style="margin-bottom:0"><div class="big">Go ahead and fit</div><p style="margin:0;font-size:14.5px">${ev.C.diag?'The bundle is ordered on this Fit-Check ID; the fit is quoted in its band. ':''}Partner visit ≈ €240 standard band (€70 confirmation + €40 travel + €130 fit and A/C steps), quoted before the visit, on the driver's invoice${ev.C.flush?'; flushing extra':''}. Difficult models: a higher band.</p></div>`}
+    </div>`;
+  }
+  let job='';
+  if(ev.partner&&!stop){
+    const sc=[ev.C.diag?'Read the codes, confirm the fault per the maker; nothing ordered before':'Confirm the fault per the maker before the caps come off'];
+    if(ev.C.hv)sc.push('HV power-down and insulation test, per the maker');
+    sc.push(ev.C.hv?'Recovery, vacuum and charge with a machine that meets the oil rule':'Recovery and charge with a machine that meets the oil rule');
+    if(ev.C.flush)sc.push('Flush per the maker, old-oil photo');
+    if(ev.C.hv)sc.push('Fit and fit record');
+    job=`<details><summary>Partner job card (sent with the booking)</summary><table><tr><td class="d" style="width:34%">Fit-Check ID</td><td class="mono">${esc(S.id)}</td></tr><tr><td class="d">Vehicle</td><td>${a.veh==='ct12'?'Lexus CT 200h 2012, OE 88370-76020':'Lexus CT 200h 2016, later reference'} <span class="tag">example</span></td></tr><tr><td class="d">Codes</td><td>${ev.C.diag?'None readable at the garage; complaint: no cooling':'Compressor motor/inverter code, persists after clearing'}</td></tr><tr><td class="d">Scope</td><td><ul class="tight">${sc.map(s=>'<li>'+s+'</li>').join('')}</ul></td></tr><tr><td class="d">Price band</td><td>${ev.C.diag?'Confirmation visit ≈ €110; fit quoted in its band once confirmed':'Standard band ≈ €240, quoted before the visit'}</td></tr></table><p class="small" style="margin:6px 0 0">VIN, codes, scope and band up front: what partners asked for in our field check.</p></details>`;
+  }
+  const price=!stop?(a.veh==='ct12'?`<li><div><b>Price check</b><span class="d">Driver prices excl. VAT, indicative: reman €850 vs new OE €1,690. Reman is cheaper, so the bundle is offered.</span></div><div><span class="pill ok">SHOWN</span></div></li>`:`<li><div><b>Price check</b><span class="d">No verified price yet for this reference. If reman is not cheaper than new, Fit-Check says so before you order.</span></div><div><span class="pill na">PENDING</span></div></li>`):'';
+  const next=ev.out==='NO-GO'||ev.out==='REFER'?`<div class="row"><button type="button" class="o" data-q="0">Change answers</button><button type="button" data-preset="sample">Load the sample case</button></div>`
+   :`<div class="row"><a class="btn" href="#price">Next: check the price &rarr;</a><a class="btn o" href="#eac">Open the job card</a></div>`;
+  $('#fcR').innerHTML=`<div class="verdict ${cls}" id="verdict" aria-live="polite"><div class="small" style="font-weight:800;color:inherit">Fit-Check result · <span class="mono">${esc(S.id)}</span></div><div class="big">${ev.out}</div><div class="sub">${ev.sub}</div><p style="margin:0;font-size:15px">${ev.why}</p></div>
+  <details${stop?' open':''}><summary>Why: the rule behind each answer</summary><ul class="rules">${rules}${price}</ul></details>
+  ${job}${conf}${routes}${next}
+  <p class="small" style="margin-top:10px">Pilot target: ≥ 93% of GO and Conditional GO cases confirmed at fitting, published per application.</p>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.preset){const p=PRESETS.find(x=>x[0]===t.dataset.preset);S.fc.a={...p[2]};S.fc.q=6;S.fc.conf='yes';S.fc.preset=p[0];if(p[0]==='wrong'||p[0]==='refer'){/*keep*/}save();renderFC();const v=$('#verdict');if(v&&cur==='try')v.scrollIntoView({block:'start',behavior:'smooth'});return;}
+  if(t.dataset.ans){const [k,v]=t.dataset.ans.split(':');S.fc.a[k]=v;S.fc.preset='';if(k==='shop'&&v==='nohv')S.fc.a.ins='todo';const i=Q.findIndex(x=>x.k===k);const ev=evaluate(fillRest(S.fc.a));S.fc.q=(ev.stopAt&&ev.stopAt<=i+1)?6:Math.min(6,i+1);if(S.fc.q<6&&Q[S.fc.q].k==='ins'&&S.fc.a.shop==='nohv'){S.fc.a.ins='todo';}save();renderFC();return;}
+  if(t.dataset.q!==undefined&&t.closest('#try')){S.fc.q=+t.dataset.q;save();renderFC();$('#prog').scrollIntoView({block:'nearest'});return;}
+  if(t.dataset.conf){S.fc.conf=t.dataset.conf;save();renderFC();return;}
+  if(t.dataset.route){S.price.route=t.dataset.route;S.price.hrs=t.dataset.route==='own'?3.5:1.5;save();renderPrice(true);return;}
+  if(t.dataset.who){S.job.who=t.dataset.who;save();renderJob();return;}
+  if(t.dataset.tick){toggleTick(t.dataset.tick);return;}
+  if(t.dataset.oilc){S.job.oilc=t.dataset.oilc;save();renderJob();return;}
+  if(t.dataset.core){S.job.core=t.dataset.core;save();renderJob();return;}
+  const act=t.dataset.act;if(!act)return;
+  if(act==='tour')tourStart();
+  else if(act==='tourNext')tourGo(tI+1);
+  else if(act==='tourBack')tourGo(tI-1);
+  else if(act==='tourEnd')tourEnd();
+  else if(act==='reset'){S=fresh();save();tourEnd();show(cur||'home');toast('Demo reset. New example ID '+S.id+'.');}
+  else if(act==='expert')toast('Demo: the live service starts a remote expert session. €39, charged only if solved.');
+  else if(act==='fillJob'){fillJob();renderJob();const r=$('#record');r&&r.scrollIntoView({block:'start',behavior:'smooth'});}
+  else if(act==='stopJob'){S.job.stop=new Date().toISOString();save();renderJob();$('#jobStop').scrollIntoView({block:'start',behavior:'smooth'});}
+  else if(act==='unstop'){S.job.stop='';save();renderJob();}
+  else if(act==='copy'){const txt=$('#sayTxt').textContent;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied: paste it into your message to the driver.'),()=>{const r=document.createRange();r.selectNodeContents($('#sayTxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Text selected: copy it with your phone\'s menu.');});}
+  else if(act==='informed'){S.informed=S.informed?'':new Date().toISOString();save();renderPrice(false);}
+});
+
+/* ---------- PRICE / MARGIN GUARD ---------- */
+const PF=['sell','buy','hrs','rate','partner','refr','target'];
+function renderPrice(fillInputs){
+  const P=S.price;
+  $$('[data-route]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.route===P.route)));
+  $('#p_partner_w').hidden=P.route!=='partner';
+  if(fillInputs)PF.forEach(k=>{$('#p_'+k).value=P[k];});
+  const n=k=>Math.max(0,+P[k]||0);
+  const part=P.route==='partner';
+  const labour=n('hrs')*n('rate'), pv=part?n('partner'):0;
+  const driver=n('sell')+pv+labour+n('refr');
+  const dealer=2135, save_=dealer-driver, pct=Math.round(save_/dealer*100);
+  const partsM=n('sell')-n('buy'), techC=n('hrs')*35+10.5;
+  const contrib=partsM+labour-techC, left=contrib-79;
+  const isDef=PF.every(k=>k==='target'||+P[k]===(k==='hrs'?(part?1.5:3.5):PDEF[k]));
+  const okDriver=driver<dealer, okMargin=left>=n('target'), okBand=!part||n('partner')<=280;
+  const verdict=okDriver&&okMargin&&!okBand?['','Check the partner quote','Above the standard band: ask whether a complex band applies before quoting the driver.']:okDriver&&okMargin?['go','Fair quote','The driver saves and your garage keeps a fair margin.']:!okDriver?['no','Reman is not cheaper here','Say so to the driver: show the new-part price and let them choose.']:['','Margin below your target','Revise your labour, part price or the partner quote before you send it.'];
+  const say=`Hello, about your ${'Lexus CT 200h'}: the electric A/C compressor needs replacing${part?', once a high-voltage-qualified partner has confirmed the fault using the vehicle maker\'s procedure':''}.
+
+Our offer: a remanufactured compressor with a 2-year warranty, fitted here${part?' with a vetted high-voltage partner':''}.
+Price: ${eurx(driver)} excl. VAT (part ${eurx(n('sell'))}, ${part?'partner visit '+eurx(pv)+', ':''}labour ${eurx(labour)}, refrigerant ${eurx(n('refr'))}).
+For comparison, a dealer repair with a new original part is estimated at about ${eur(dealer)} excl. VAT.${part?`
+
+If the partner finds the compressor is not the cause, nothing is fitted and you pay only the check visit (about €110).`:''}
+You can also ask for a new part; we will quote it. After the job you receive a one-page repair summary.`;
+  const tb=`<table><tr><th>Driver pays (excl. VAT)</th><th style="text-align:right">€</th></tr>
+   <tr><td>Reman unit</td><td class="n">${eurx(n('sell'))}</td></tr>
+   ${part?`<tr><td>Partner visit (quoted first)</td><td class="n">${eurx(pv)}</td></tr>`:''}
+   <tr><td>Your labour ${n('hrs')} h × ${eurx(n('rate'))}</td><td class="n">${eurx(labour)}</td></tr>
+   <tr><td>Refrigerant</td><td class="n">${eurx(n('refr'))}</td></tr>
+   <tr><td class="d">FirstFix €79: paid by your garage, not billed</td><td class="n d">—</td></tr>
+   <tr class="tot"><td>Total</td><td class="n">${eurx(driver)}</td></tr></table>`;
+  const gb=`<table><tr><th>Your garage keeps</th><th style="text-align:right">€</th></tr>
+   <tr><td>Parts margin (${eurx(n('sell'))} − ${eurx(n('buy'))})</td><td class="n">${eurx(partsM)}</td></tr>
+   <tr><td>Labour billed</td><td class="n">${eurx(labour)}</td></tr>
+   <tr><td>− technician €35/h and consumables</td><td class="n">−${eurx(techC)}</td></tr>
+   <tr><td>− FirstFix bundle</td><td class="n">−€79</td></tr>
+   <tr class="tot"><td>Left per job</td><td class="n">${eurx(left)}</td></tr></table>
+   ${isDef?`<p class="small" style="margin:6px 0 0">The proposal rounds the subtotal to ≈ €${part?250:350} and shows ≈ €${part?173:273}.</p>`:''}`;
+  $('#pOut').innerHTML=`<div class="verdict ${verdict[0]}" id="pVerdict"><div class="small" style="font-weight:800;color:inherit">Margin Guard</div><div class="big">${verdict[1]}</div><p style="margin:4px 0 8px;font-size:15px">${verdict[2]}</p>
+   <div class="compare"><div class="us"><span>Driver pays here</span><b>${eurx(driver)}</b></div><div><span>Dealer, new OE part (our estimate)</span><b>${eur(dealer)}</b></div></div>
+   <p style="margin:8px 0 0;font-weight:800">${okDriver?`Driver saves ${eurx(save_)} (≈ ${pct}%)`:`Driver pays ${eurx(-save_)} more than at the dealer`} · garage keeps ${eurx(left)}</p>${isDef?`<p class="small" style="margin:4px 0 0;color:inherit">Proposal example, rounded: ≈ €${part?173:273} kept, ≈ 40% saving.</p>`:''}</div>
+  <div class="card"><ul class="checks">
+   <li><i class="${okDriver?'ok':'st'}">${okDriver?'✓':'!'}</i><span><b>Cheaper than the dealer?</b> ${okDriver?'Yes.':'No: say so before ordering (price rule).'} Dealer ≈ €2,135 = new OE €1,690 + 3.5 h × €110 + €60 (our estimate). An independent with a new DENSO part pays ≈ €140–200 more on the part than for reman.</span></li>
+   <li><i class="${okMargin?'ok':'cd'}">${okMargin?'✓':'!'}</i><span><b>Fair margin for you?</b> ${eurx(left)} left after the €79, against your target of ${eurx(n('target'))}.</span></li>
+   ${part?`<li><i class="${okBand?'ok':'cd'}">${okBand?'✓':'!'}</i><span><b>Partner quote in the standard band?</b> ${okBand?'Yes (≈ €240 planning average).':'Above €280: FirstFix flags it; ask whether a complex band applies.'} It goes on the driver's invoice.</span></li>`:''}
+   <li><i class="ok">✓</i><span><b>Premium not passed on.</b> The €79 is paid by the garage; the part-only price is unchanged.</span></li>
+  </ul></div>
+  <details><summary>Breakdown</summary><div class="grid2"><div class="card" style="margin:4px 0">${tb}</div><div class="card" style="margin:4px 0">${gb}</div></div></details>
+  <h2>For the driver: informed choice</h2>
+  <p class="d">Plain text, ready to send or read out. Nothing is sent from this demo.</p>
+  <div class="say" id="sayTxt">${esc(say)}</div>
+  <div class="row"><button type="button" class="o" data-act="copy">Copy text</button><button type="button" data-act="informed" id="informedBtn">${S.informed?'✓ Driver agreed '+hhmm(S.informed):'Driver agrees: record it'}</button></div>
+  ${S.informed?`<p class="small" style="margin-top:6px">Informed choice recorded at ${hhmm(S.informed)} under <span class="mono">${esc(S.id)}</span> (demo). It is stored with the fit record.</p>`:''}
+  <div class="row"><a class="btn" href="#eac">Next: the job card &rarr;</a></div>`;
+}
+$('#pf').addEventListener('input',e=>{const k=e.target.id.slice(2);if(PF.includes(k)){S.price[k]=e.target.value===''?0:+e.target.value;save();renderPrice(false);}});
+
+/* ---------- JOB CARD ---------- */
+const STEPS=[
+ {id:'confirm',t:'Confirm the fault before opening the box',d:'Per the maker\'s diagnostic procedure. Not the compressor? Stop: the unopened unit goes back free.',who:'any'},
+ {id:'iso',t:'HV safety: power down and isolate',d:'Per the maker\'s procedure: service plug, wait time, verify absence of voltage. Insulated tools and PPE.',who:'hv'},
+ {id:'recover',t:'Recover refrigerant, remove the old unit, check the old oil',d:'Machine that meets the maker\'s oil rule. Photo of old oil against the oil-class card.',who:'ac'},
+ {id:'flush',t:'Clean the circuit, fit new filter-drier and seals',d:'From the kit. Dark, burnt or PAG-contaminated oil: flush per the maker; a condenser that cannot be flushed is replaced (quoted to the driver separately).',who:'ac'},
+ {id:'oil',t:'Oil: drain and match, the one the vehicle maker specifies',d:'POE/PVE for electric compressors; never mix with PAG. The unit comes pre-filled: drain and match the quantity per the maker\'s procedure, never add a second dose.',who:'ac'},
+ {id:'fit',t:'Fit the unit and HV connector (HV still off)',d:'Torques and connector checks: values from the maker\'s procedure. The system stays powered down and locked out.',who:'hv'},
+ {id:'ins',t:'Insulation test, HV still off',d:'Value, test voltage and instrument per the maker\'s procedure; entry required. Pass limit: value from the maker\'s procedure (no universal threshold).',who:'hv'},
+ {id:'vac',t:'Vacuum, leak test, charge',d:'Machine dedicated to, or approved by the maker for, this oil. Charge by weight, per the label under the bonnet.',who:'ac'},
+ {id:'reen',t:'Re-energise the HV system',d:'Only by the HV-qualified person who isolated it, per the maker\'s procedure.',who:'hv'},
+ {id:'func',t:'Function test',d:'Cooling OK, no codes after a test drive.',who:'any'}
+];
+const OILC=[['O1','O1 clear'],['O2','O2 dark / burnt'],['O3','O3 metal / sludge']];
+function stepWho(s){const w=S.job.who;if(s.who==='any')return w==='partner'&&s.id==='confirm'?'Partner':'';if(w==='partner')return 'Partner';return '';}
+function toggleTick(id){
+  if(!S.job.who){toast('First answer the safety gate: who does the HV steps?');$('#gate').scrollIntoView({block:'center',behavior:'smooth'});return;}
+  if(S.job.stop)return;
+  if(id==='ins'&&!S.job.ticks[id]&&!(S.job.ins&&S.job.ins.v)){toast('Enter the measured insulation value first (from the maker\'s procedure).');const e=$('#ins_v');e&&e.focus();return;}
+  if(S.job.ticks[id])delete S.job.ticks[id];else S.job.ticks[id]=new Date().toISOString();
+  save();renderJob();
+}
+function fillJob(){if(!S.job.who)S.job.who='partner';S.job.stop='';const now=Date.now(),any=STEPS.some(s=>S.job.ticks[s.id]);let prev=any?0:now-(STEPS.length-1)*6*60000;STEPS.forEach((s,i)=>{if(S.job.ticks[s.id]){prev=Date.parse(S.job.ticks[s.id]);return;}prev=any?Math.max(prev+1000,now-(STEPS.length-1-i)*1000):now-(STEPS.length-1-i)*6*60000;S.job.ticks[s.id]=new Date(prev).toISOString();});if(!S.job.oilc)S.job.oilc='O1';save();}
+function qrSVG(seed){
+  const N=25;let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;
+  const rnd=()=>{h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296;};
+  let r='';const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#13222e"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#13222e"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const inF=(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);if(!inF&&rnd()<.48)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;}
+  return `<svg viewBox="-1 -1 ${N+2} ${N+2}" role="img" aria-label="QR placeholder, demo, not scannable"><rect x="-1" y="-1" width="${N+2}" height="${N+2}" fill="#fff"/><g fill="#13222e">${r}</g>${fin(0,0)}${fin(N-7,0)}${fin(0,N-7)}<rect x="6.5" y="10" width="12" height="5" rx="1" fill="#e7a325"/><text x="12.5" y="13.7" font-size="3.6" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif" fill="#13222e">DEMO</text></svg>`;
+}
+function renderJob(){
+  $$('[data-fid]').forEach(e=>{e.textContent=S.id+' (demo)';});
+  const w=S.job.who;
+  $$('[data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===w)));
+  $('#gateMsg').innerHTML=!w?'<p style="margin:6px 0 0">Answer this first: the HV steps stay locked until you do.</p>':w==='self'?'<p style="margin:6px 0 0">Logged: HV-qualified technician (in France: NF C 18-550). Your A/C machine must meet the maker\'s oil rule; if it also runs PAG, book the partner for the A/C steps.</p>':'<p style="margin:6px 0 0"><b>Refer the HV and A/C steps to a vetted partner:</b> HV-qualified, F-gas certified, insured, with a machine that meets the oil rule. ≈ €240 standard band, quoted before the visit, on the driver\'s invoice; 48 h target outside June–August. No partner within reach → REFER, never a promise.</p>';
+  const done=STEPS.filter(s=>S.job.ticks[s.id]).length;
+  $('#jobCount').textContent=`· ${done} of ${STEPS.length} done`;
+  $('#jobBar').style.width=(done/STEPS.length*100)+'%';
+  const stop=S.job.stop;
+  $('#jobStop').innerHTML=stop?`<div class="verdict no"><div class="big">Stopped: not the compressor</div><div class="sub">Wrong diagnosis caught at ${hhmm(stop)}</div><ul class="tight" style="font-size:14.5px"><li>No replacement fitted; the unopened unit goes back free on ${esc(S.id)}</li><li>${w==='partner'?'Driver pays only the confirmation visit, ≈ €110':'Follow the maker\'s fault tree for the real cause'}</li><li>Finding logged so the Fit-Check rule can be reviewed</li></ul><div class="row"><button type="button" class="o" data-act="unstop">Undo (demo)</button></div></div>`:'';
+  $('#steps').innerHTML=STEPS.map((s,i)=>{
+    const on=!!S.job.ticks[s.id], lock=!w||!!stop, by=stepWho(s);
+    const tag=(s.who==='hv'?'<span class="tag">HV</span>':'')+(by?'<span class="tag p">'+by+'</span>':'');
+    let extra='';
+    if(s.id==='confirm'&&!on&&!stop&&w)extra=`<div class="extra"><button type="button" class="w" data-act="stopJob">Not the compressor &rarr; stop</button></div>`;
+    if(s.id==='recover'&&w&&!stop)extra=`<div class="extra"><span class="small" style="width:100%">Old oil class (demo scale):</span><div class="seg3">${OILC.map(o=>`<button type="button" data-oilc="${o[0]}" aria-pressed="${S.job.oilc===o[0]}">${o[1]}</button>`).join('')}</div>${S.job.oilc==='O3'?'<span class="small" style="color:var(--red);font-weight:700;width:100%">Metal or sludge: flush per the maker, or REFER.</span>':S.job.oilc==='O2'?'<span class="small" style="width:100%">Dark or burnt: flush per the maker.</span>':''}</div>`;
+    if(s.id==='ins'&&w&&!stop)extra=`<div class="extra"><input id="ins_v" inputmode="decimal" placeholder="value MΩ" aria-label="Measured insulation in megaohms" value="${esc(S.job.ins.v)}"><input id="ins_u" inputmode="decimal" placeholder="test V" aria-label="Test voltage" value="${esc(S.job.ins.u)}"><input id="ins_i" placeholder="instrument" aria-label="Instrument" value="${esc(S.job.ins.i)}" style="width:9em"><span class="small" style="width:100%">Compare with the maker's value for this model.</span></div>`;
+    return `<div class="step${on?' on':''}${lock?' lock':''}" id="st_${s.id}"><button type="button" class="tick" data-tick="${s.id}" aria-pressed="${on}"${lock?' aria-disabled="true"':''}><span class="bx">${on?'✓':''}</span><span><b>${i+1} · ${s.t}${tag}</b><small>${s.d}</small>${on?`<span class="tm">✓ ${hhmm(S.job.ticks[s.id])}${by?' · '+by:w==='self'?' · you':''}</span>`:''}</span></button>${extra}</div>`;
+  }).join('');
+  ['v','u','i'].forEach(k=>{const el=$('#ins_'+k);if(el)el.addEventListener('input',()=>{S.job.ins[k]=el.value;save();});});
+  const all=done===STEPS.length&&!stop;
+  if(!all){$('#record').innerHTML=`<div class="card g" style="margin-top:14px"><h3>Fit record and core label</h3><p class="d" style="margin:0">${stop?'No fit record: the job was stopped before fitting.':'Appear here when all steps are ticked. In a hurry? Tap “Tick all (demo)”.'}</p></div>`;return;}
+  const iv=S.job.ins.v?`${esc(S.job.ins.v)} MΩ${S.job.ins.u?' at '+esc(S.job.ins.u)+' V':''}${S.job.ins.i?' · '+esc(S.job.ins.i):''}`:'entered at the car (value, test voltage, instrument)';
+  const last=S.job.ticks.func;
+  const td=S.job.core==='nff'
+   ?[['Failure code','NFF · bench test within specification','cd','NFF'],['Fit record vs teardown','Same recorded values; the on-site confirmation is reviewed','cd','REVIEW'],['Rule update','Fault-path rule flagged for review on this reference','st','FLAG']]
+   :[['Failure code','Inverter / drive electronics fault','ok','CODED'],['Fit record vs teardown','Oil class, insulation entry and photos: fitting not implicated','ok','CHECKED'],['Rule update','Fault confirmed: counts as a correct GO','ok','NO FLAG']];
+  $('#record').innerHTML=`<h2 id="fitH">Fit record</h2>
+  <div class="card" id="fitrec"><table>
+   <tr><td class="d" style="width:40%">Fit-Check ID</td><td class="mono">${esc(S.id)}</td></tr>
+   <tr><td class="d">HV and A/C steps by</td><td>${w==='partner'?'Vetted HV partner':'Garage HV-qualified technician'}</td></tr>
+   <tr><td class="d">Fault confirmed</td><td>per the maker's procedure, ${hhmm(S.job.ticks.confirm)}</td></tr>
+   <tr><td class="d">Old oil class</td><td>${S.job.oilc||'—'} <span class="tag">demo</span></td></tr>
+   <tr><td class="d">Oil</td><td>the oil the vehicle maker specifies, maker's quantity</td></tr>
+   <tr><td class="d">Insulation</td><td>${iv}; limit = maker's value</td></tr>
+   <tr><td class="d">Charge</td><td>by weight, per the bonnet label</td></tr>
+   <tr><td class="d">Function test</td><td>cooling OK, no codes · ${hhmm(last)}</td></tr>
+   <tr><td class="d">Driver informed</td><td>${S.informed?'yes, '+hhmm(S.informed):'not recorded (see Price)'}</td></tr>
+  </table>
+  <div class="photos" aria-label="Photo slots"><div>P1 · old unit, label, serial<br>demo slot</div><div>P2 · old oil vs class card<br>demo slot</div><div>P3 · new unit fitted<br>demo slot</div></div></div>
+
+  <h2 id="coreH">Core return label</h2>
+  <div class="labelc" id="corelabel">${qrSVG(S.id)}<div><span class="small" style="font-weight:800">FIRSTFIX · CORE RETURN</span><b class="mono">${esc(S.id)}</b><span class="d">Used eAC, OE 88370-76020 <span class="tag">example</span></span><p class="small" style="margin:4px 0 0">HV part with oil: keep sealed, caps on, in the new unit's box. QR is a demo placeholder.</p></div></div>
+  <ul class="tl">
+   <li class="dn"><b>Packed and labelled</b> · ${hhmm(last)}</li>
+   <li class="nw"><b>Collected with the next wholesaler delivery</b> · no courier, no extra form</li>
+   <li><b>Remanufacturer scans the same QR, grades the core</b></li>
+   <li><b>Deposit credited</b> · target within 10 days</li>
+  </ul>
+  <p class="small">Pilot target: ≥ 85% of cores back within 30 days.</p>
+
+  <h2>Who receives what</h2>
+  <div class="grid2">
+   <div class="card t" style="margin:0"><h3>Remanufacturer</h3><ul class="tight" style="font-size:14.5px"><li>Fit record under one ID: claims decided on evidence</li><li>An identified core, linked to how it was fitted</li><li>Teardown result filed under the same ID, which corrects the rules</li><li>Pays FirstFix €25 per fit record and returned core (proposed)</li></ul></div>
+   <div class="card" style="margin:0"><h3>Wholesaler</h3><ul class="tight" style="font-size:14.5px"><li>Core back with its normal delivery run</li><li>€24 per bundle, credited once fit record and core arrive (proposed)</li><li>Fewer wrong-order returns</li></ul></div>
+   <div class="card" style="margin:0"><h3>Driver</h3><ul class="tight" style="font-size:14.5px"><li>One-page repair summary</li><li>Warranted reman unit, local repair</li></ul></div>
+   <div class="card" style="margin:0"><h3>Garage</h3><ul class="tight" style="font-size:14.5px"><li>Proof for any warranty claim</li><li>Kept the customer and the invoice</li></ul></div>
+  </div>
+  <details><summary>Core outcome after teardown (sample)</summary>
+   <div class="seg" role="group" aria-label="Teardown outcome"><button type="button" data-core="fault" aria-pressed="${S.job.core!=='nff'}">Fault confirmed</button><button type="button" data-core="nff" aria-pressed="${S.job.core==='nff'}">No fault found</button></div>
+   <ul class="rules">${td.map(r=>`<li><div><b>${r[0]}</b><span class="d">${r[1]}</span></div><div><span class="pill ${r[2]}">${r[3]}</span></div></li>`).join('')}<li><div><b>Deposit</b><span class="d">Credited once the core is graded complete (example: €180); missing or opened parts reduce it</span></div><div><span class="pill ok">CREDIT</span></div></li></ul>
+   <p class="small">Illustrative: codes and grades are samples, to be replaced by the remanufacturer's own.</p>
+  </details>
+  <div class="row"><a class="btn" href="#why">Who pays &rarr;</a></div>`;
+}
+
+/* ---------- TOUR ---------- */
+let tI=-1;
+const TOUR=[
+ {v:'home',el:'#hero',h:'The case (example)',p:'A 2012 Lexus CT 200h, a Toyota-group hybrid, comes in: no cooling. Its compressor is electric, driven by high voltage. The garage has no HV-qualified technician, so today it sends the car to the dealer and loses the customer.'},
+ {v:'try',el:'#verdict',do:()=>{S.fc.a={...SAMPLE};S.fc.q=6;S.fc.conf='yes';S.fc.preset='sample';},h:'1 · Check: free, before ordering',p:'Six answers give CONDITIONAL GO + partner. Every answer shows the rule behind it, so the garage can trust it.'},
+ {v:'try',el:'#routes',h:'Three routes',p:'Standard +€0 is the part alone. FirstFix +€79 adds the kit, the guide, an HV partner booked with the order, and proof. Stop / Refer orders nothing.'},
+ {v:'try',el:'#conf',do:()=>{S.fc.conf='no';},h:'Wrong diagnosis? Nothing is fitted',p:'The partner confirms the fault before the caps come off. Another cause → no replacement, the unopened unit goes back free, the driver pays ≈ €110.'},
+ {v:'price',el:'#pVerdict',do:()=>{S.fc.conf='yes';S.price={...PDEF};},h:'2 · Margin Guard',p:'The driver pays ≈ €1,278 instead of ≈ €2,135 at the dealer (excl. VAT); the garage keeps ≈ €173 after the €79. One tap writes the driver\'s explanation.'},
+ {v:'eac',el:'#gate',do:()=>{S.job.who='partner';S.job.stop='';},h:'3 · Kit and guide at the car',p:'The QR on the box insert opens this job card. Safety gate first: not HV-qualified → a vetted partner does the HV steps.'},
+ {v:'eac',el:'#fitrec',do:()=>{fillJob();},h:'Every step ticked and timed',p:'Oil: the one the vehicle maker specifies (POE/PVE; never mix). Quantities and test limits: values from the maker\'s procedure. The result is a fit record.'},
+ {v:'eac',el:'#corelabel',h:'4 · Prove & return',p:'A QR core label links the old unit to its fit record. It goes back with the next wholesaler delivery. Targets: credit within 10 days, ≥ 85% of cores back within 30 days.'},
+ {v:'why',el:'#why .card',h:'Who pays',p:'The garage pays €79 per job via its wholesaler. ≈ €57.5 per bundle stays with FirstFix, incl. a proposed €25 remanufacturer fee. Any remanufacturer can join; BORG is the proposed launch partner.'}
+];
+function tourStart(){document.body.classList.add('touring');$('#tour').hidden=false;tourGo(0);}
+function tourEnd(){tI=-1;document.body.classList.remove('touring');$('#tour').hidden=true;$$('.hl').forEach(e=>e.classList.remove('hl'));}
+function tourGo(i){
+  if(i<0)i=0;
+  if(i>=TOUR.length){tourEnd();location.hash='try';toast('Tour done. Now try your own answers.');return;}
+  tI=i;const s=TOUR[i];
+  if(s.do){s.do();save();}
+  if(location.hash.slice(1)!==s.v)history.replaceState(null,'','#'+s.v);
+  show(s.v);
+  $('#tourN').textContent=`Tour · ${i+1} of ${TOUR.length}`;
+  $('#tourDots').innerHTML=TOUR.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
+  $('#tourH').textContent=s.h;$('#tourP').textContent=s.p;
+  $('#tourNext').textContent=i===TOUR.length-1?'Finish: try it yourself':'Next';
+  $('[data-act=tourBack]').disabled=i===0;
+  $$('.hl').forEach(e=>e.classList.remove('hl'));
+  const el=$(s.el);
+  if(el){el.classList.add('hl');requestAnimationFrame(()=>{const y=el.getBoundingClientRect().top+window.scrollY-66;window.scrollTo({top:Math.max(0,y),behavior:i===0?'auto':'smooth'});});}
+  else window.scrollTo(0,0);
+}
+document.addEventListener('keydown',e=>{if(tI<0)return;if(e.key==='Escape')tourEnd();if(e.key==='ArrowRight')tourGo(tI+1);if(e.key==='ArrowLeft')tourGo(tI-1);});
+
+/* ---------- boot ---------- */
+show(viewOf());
+if(location.hash.slice(1).toLowerCase()==='tour')tourStart();
+})();
 </script>
 </body></html>
