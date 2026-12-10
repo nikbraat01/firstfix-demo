@@ -364,7 +364,7 @@ const hhmm=iso=>{const d=new Date(iso);return d.toLocaleTimeString('en-GB',{hour
 /* ---------- state ---------- */
 const PDEF={route:'partner',sell:850,buy:663,hrs:1.5,rate:85,partner:240,refr:60,target:150};
 const SAMPLE={veh:'ct12',flt:'comp',shop:'nohv',sw:'ok',ins:'todo',oil:'ok'};
-const fresh=()=>({id:'FF-DEMO-'+String(1000+Math.floor(Math.random()*9000)),fc:{a:{...SAMPLE},q:6,conf:'yes',preset:'sample',route:''},price:{...PDEF},job:{who:'',ticks:{},oilc:'',ins:{v:'',u:'',i:''},stop:'',core:'fault'},informed:''});
+const fresh=()=>({id:'FF-27-0914-7731',fc:{a:{...SAMPLE},q:6,conf:'yes',preset:'sample',route:''},price:{...PDEF},job:{who:'',ticks:{},oilc:'',ins:{v:'',u:'',i:''},stop:'',core:'fault'},informed:''});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||fresh();}catch(e){S=fresh();}
 if(!S.fc||!S.price||!S.job)S=fresh();
@@ -578,10 +578,10 @@ You can also ask for a new part; we will quote it. After the job you receive a o
    <tr><td>− technician €35/h and consumables</td><td class="n">−${eurx(techC)}</td></tr>
    <tr><td>− FirstFix bundle</td><td class="n">−€79</td></tr>
    <tr class="tot"><td>Left per job</td><td class="n">${eurx(left)}</td></tr></table>
-   ${isDef?`<p class="small" style="margin:6px 0 0">The proposal rounds the subtotal to ≈ €${part?250:350} and shows ≈ €${part?173:273}.</p>`:''}`;
+   ${isDef?`<p class="small" style="margin:6px 0 0">The proposal rounds the subtotal to ≈ €${part?252:352} and shows ≈ €${part?173:273}.</p>`:''}`;
   $('#pOut').innerHTML=`<div class="verdict ${verdict[0]}" id="pVerdict"><div class="small" style="font-weight:800;color:inherit">Margin Guard</div><div class="big">${verdict[1]}</div><p style="margin:4px 0 8px;font-size:15px">${verdict[2]}</p>
    <div class="compare"><div class="us"><span>Driver pays here</span><b>${eurx(driver)}</b></div><div><span>Dealer, new OE part (our estimate)</span><b>${eur(dealer)}</b></div></div>
-   <p style="margin:8px 0 0;font-weight:800">${okDriver?`Driver saves ${eurx(save_)} (≈ ${pct}%)`:`Driver pays ${eurx(-save_)} more than at the dealer`} · garage keeps ${eurx(left)}</p>${isDef?`<p class="small" style="margin:4px 0 0;color:inherit">Proposal example, rounded: ≈ €${part?173:273} kept, ≈ 40% saving.</p>`:''}</div>
+   <p style="margin:8px 0 0;font-weight:800">${okDriver?`Driver saves ${eurx(save_)} (≈ ${pct}%)`:`Driver pays ${eurx(-save_)} more than at the dealer`} · garage keeps ${eurx(left)}</p>${isDef?`<p class="small" style="margin:4px 0 0;color:inherit">Proposal example, rounded: ≈ €${part?173:273} kept, ≈ ${part?40:43}% saving.</p>`:''}</div>
   <div class="card"><ul class="checks">
    <li><i class="${okDriver?'ok':'st'}">${okDriver?'✓':'!'}</i><span><b>Cheaper than the dealer?</b> ${okDriver?'Yes.':'No: say so before ordering (price rule).'} Dealer ≈ €2,135 = new OE €1,690 + 3.5 h × €110 + €60 (our estimate). An independent with a new DENSO part pays ≈ €140–200 more on the part than for reman.</span></li>
    <li><i class="${okMargin?'ok':'cd'}">${okMargin?'✓':'!'}</i><span><b>Fair margin for you?</b> ${eurx(left)} left after the €79, against your target of ${eurx(n('target'))}.</span></li>
@@ -604,7 +604,7 @@ const STEPS=[
  {id:'iso',t:'HV safety: power down and isolate',d:'Per the maker\'s procedure: service plug, wait time, verify absence of voltage. Insulated tools and PPE.',who:'hv'},
  {id:'recover',t:'Recover refrigerant, remove the old unit, check the old oil',d:'Machine that meets the maker\'s oil rule. Photo of old oil against the oil-class card.',who:'ac'},
  {id:'flush',t:'Clean the circuit, fit new filter-drier and seals',d:'From the kit. Dark, burnt or PAG-contaminated oil: flush per the maker; a condenser that cannot be flushed is replaced (quoted to the driver separately).',who:'ac'},
- {id:'oil',t:'Oil: drain and match, the one the vehicle maker specifies',d:'POE/PVE for electric compressors; never mix with PAG. The unit comes pre-filled: drain and match the quantity per the maker\'s procedure, never add a second dose.',who:'ac'},
+ {id:'oil',t:'Oil: the maker\'s type, drain and match',d:'POE/PVE for electric compressors; never mix with PAG. The unit comes pre-filled: drain and match the quantity per the maker\'s procedure, never add a second dose.',who:'ac'},
  {id:'fit',t:'Fit the unit and HV connector (HV still off)',d:'Torques and connector checks: values from the maker\'s procedure. The system stays powered down and locked out.',who:'hv'},
  {id:'ins',t:'Insulation test, HV still off',d:'Value, test voltage and instrument per the maker\'s procedure; entry required. Pass limit: value from the maker\'s procedure (no universal threshold).',who:'hv'},
  {id:'vac',t:'Vacuum, leak test, charge',d:'Machine dedicated to, or approved by the maker for, this oil. Charge by weight, per the label under the bonnet.',who:'ac'},
